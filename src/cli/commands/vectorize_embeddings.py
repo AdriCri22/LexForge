@@ -1,4 +1,4 @@
-"""Comando CLI para vectorizar embeddings usando Google Gemma 2.
+"""Comando CLI para vectorizar embeddings en local o con Google Gemini.
 
 Utiliza la interfaz pública definida en vectorize.interface
 para asegurar un contrato estable y separar la lógica de la implementación.
@@ -19,7 +19,7 @@ from vectorize.internal.domain.entities import DEFAULT_MODEL_NAME
 
 
 class VectorizeEmbeddingsCommand:
-    """Comando para vectorizar embeddings usando Google Gemma 2.
+    """Comando para vectorizar embeddings en local o con Google Gemini.
 
     Utiliza la interfaz VectorizationInterface para asegurar un contrato
     público estable y separar la lógica de la implementación.

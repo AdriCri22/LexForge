@@ -78,7 +78,10 @@ class TestVectorizationInitialization:
         instance = Vectorization()
 
         # ASSERT
-        assert instance.model_name == "gemini-1.5-flash"
+        assert (
+            instance.model_name
+            == "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+        )
         assert "outputs" in instance.output_dir
 
     def test_init_with_custom_values(self):
@@ -291,7 +294,10 @@ class TestIntegrationBetweenModules:
         from vectorize.interface import VectorizationInterface  # noqa: F401
         from vectorize.internal.application.use_cases import VectorizeChunksUseCase  # noqa: F401
         from vectorize.internal.domain.entities import VectorizationData  # noqa: F401
-        from vectorize.internal.infrastructure.embedding import GoogleEmbeddingClient  # noqa: F401
+        from vectorize.internal.infrastructure.embedding import (  # noqa: F401
+            GoogleEmbeddingClient,
+            LocalEmbeddingClient,
+        )
 
         # ACT
         instance = Vectorization()

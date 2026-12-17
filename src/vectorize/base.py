@@ -16,7 +16,10 @@ from vectorize.internal.application.use_cases import (
     VectorizeFileUseCase,
 )
 from vectorize.internal.domain.entities import DEFAULT_MODEL_NAME
-from vectorize.internal.infrastructure.embedding import GoogleEmbeddingClient
+from vectorize.internal.infrastructure.embedding import (
+    GoogleEmbeddingClient,
+    LocalEmbeddingClient,
+)
 from vectorize.internal.infrastructure.persistence import (
     FileEmbeddingReader,
     FileVectorizationWriter,
@@ -79,8 +82,12 @@ class Vectorization(VectorizationABC):
         )
         return use_case.execute(resolved_input_dir, resolved_output_dir)
 
-    def _create_embedding_client(self) -> GoogleEmbeddingClient:
-        return GoogleEmbeddingClient(model_name=self._model_name, api_key=self._api_key)
+    def _create_embedding_client(self) -> GoogleEmbeddingClient | LocalEmbeddingClient:
+        if self._model_name.lower().startswith("gemini"):
+            return GoogleEmbeddingClient(
+                model_name=self._model_name, api_key=self._api_key
+            )
+        return LocalEmbeddingClient(model_name=self._model_name)
 
 
 def vectorize_file(

@@ -26,7 +26,10 @@ class TestVectorizationABC:
         instance = Vectorization()
 
         # ASSERT
-        assert instance.model_name == "gemini-1.5-flash"
+        assert (
+            instance.model_name
+            == "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+        )
         assert "outputs" in instance.output_dir
 
     def test_init_custom_values(self):
@@ -53,7 +56,10 @@ class TestVectorizationABC:
         instance = Vectorization()
 
         # ASSERT
-        assert instance.model_name == "gemini-1.5-flash"
+        assert (
+            instance.model_name
+            == "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+        )
         assert "outputs" in instance.output_dir
 
     def test_abstract_method_required(self):
@@ -87,7 +93,7 @@ class TestVectorization:
         instance = Vectorization()
         output_dir = tmp_path
         monkeypatch.setattr(
-            "vectorize.internal.infrastructure.embedding.GoogleEmbeddingClient.get_embedding",
+            "vectorize.internal.infrastructure.embedding.LocalEmbeddingClient.get_embedding",
             lambda self, text: [0.1, 0.2, 0.3],
         )
 
@@ -97,6 +103,17 @@ class TestVectorization:
         # ASSERT
         assert result["total_vectors"] == 0
         assert result["vectors"] == []
+
+    def test_uses_google_client_for_gemini_models(self):
+        """Test that gemini model names keep using the Google client."""
+        # ARRANGE
+        instance = Vectorization(model_name="gemini-1.5-flash")
+
+        # ACT
+        client = instance._create_embedding_client()
+
+        # ASSERT
+        assert type(client).__name__ == "GoogleEmbeddingClient"
 
     def test_vectorize_chunks_structure_without_api(self, tmp_path, monkeypatch):
         """Test that vectorize_chunks returns correct structure without API calls."""
@@ -108,7 +125,7 @@ class TestVectorization:
         ]
         output_dir = tmp_path
         monkeypatch.setattr(
-            "vectorize.internal.infrastructure.embedding.GoogleEmbeddingClient.get_embedding",
+            "vectorize.internal.infrastructure.embedding.LocalEmbeddingClient.get_embedding",
             lambda self, text: [0.1, 0.2, 0.3],
         )
 

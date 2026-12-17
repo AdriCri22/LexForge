@@ -16,7 +16,10 @@ from vectorize.internal.domain.entities import (
     get_default_output_dir,
 )
 from vectorize.internal.domain.exceptions import VectorizationError
-from vectorize.internal.infrastructure.embedding import GoogleEmbeddingClient
+from vectorize.internal.infrastructure.embedding import (
+    GoogleEmbeddingClient,
+    LocalEmbeddingClient,
+)
 from vectorize.internal.infrastructure.persistence import (
     FileEmbeddingReader,
     FileVectorizationWriter,
@@ -27,6 +30,7 @@ __all__ = [
     "FileEmbeddingReader",
     "FileVectorizationWriter",
     "GoogleEmbeddingClient",
+    "LocalEmbeddingClient",
     "Vector",
     "Vectorization",
     "VectorizationABC",

@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 DEFAULT_OUTPUT_DIR = "outputs"
-DEFAULT_MODEL_NAME = "gemini-1.5-flash"
+DEFAULT_MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
 
 def _get_project_root() -> Path:

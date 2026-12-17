@@ -337,7 +337,9 @@ Se organiza en anillos de Clean Architecture:
 
 ### `src/vectorize` — vectorización de embeddings
 
-El paquete vectoriza chunks de texto usando modelos de Google (Gemini). Expone
+El paquete vectoriza chunks de texto en local con `sentence-transformers`
+(modelo multilingüe de Hugging Face por defecto) o con modelos de Google
+(Gemini) si el nombre empieza por `gemini`. Expone
 la interfaz pública `VectorizationInterface` (`abc.ABC`), su implementación
 por defecto `Vectorization`, y funciones de conveniencia `vectorize_file` y
 `run_batch`.
@@ -345,7 +347,9 @@ por defecto `Vectorization`, y funciones de conveniencia `vectorize_file` y
 ```python
 from vectorize import Vectorization
 
-vectorization = Vectorization(model_name="gemini-1.5-flash")
+vectorization = Vectorization(
+    model_name="sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+)
 result = vectorization.run_batch(input_dir=Path("embeddings_output"))
 # result: {"total_files": 5, "successful": 5, "results": [...]}
 ```
@@ -361,7 +365,7 @@ Se organiza en anillos de Clean Architecture:
 | `internal/domain/exceptions.py` | Excepciones propias: `VectorizationError`, `EmbeddingAPIError`, `InputFileError`, `OutputError`. |
 | `internal/application/ports.py` | Puertos: `EmbeddingClient`, `VectorizationWriter`, `EmbeddingReader`. |
 | `internal/application/use_cases.py` | Casos de uso: `VectorizeChunksUseCase`, `VectorizeFileUseCase`, `VectorizeBatchUseCase`. |
-| `internal/infrastructure/embedding.py` | Adaptador: `GoogleEmbeddingClient`. |
+| `internal/infrastructure/embedding.py` | Adaptadores: `LocalEmbeddingClient` y `GoogleEmbeddingClient`. |
 | `internal/infrastructure/persistence.py` | Adaptadores: `FileEmbeddingReader`, `FileVectorizationWriter`. |
 
 ### Herramientas

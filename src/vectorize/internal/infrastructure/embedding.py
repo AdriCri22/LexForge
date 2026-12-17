@@ -1,6 +1,9 @@
-"""Cliente de embeddings para Google Gemini."""
+"""Clientes de embeddings: local (Hugging Face) y Google Gemini."""
 
 from __future__ import annotations
+
+from functools import lru_cache
+from typing import Any
 
 from vectorize.internal.domain.entities import DEFAULT_MODEL_NAME
 from vectorize.internal.domain.exceptions import EmbeddingAPIError
@@ -14,6 +17,30 @@ except ImportError:
     import google.generativeai as genai
 
     USE_NEW_PACKAGE = False
+
+
+@lru_cache(maxsize=2)
+def _load_local_model(model_name: str) -> Any:
+    from sentence_transformers import SentenceTransformer
+
+    return SentenceTransformer(model_name)
+
+
+class LocalEmbeddingClient:
+    """Cliente para obtener embeddings en local con sentence-transformers."""
+
+    def __init__(self, model_name: str = DEFAULT_MODEL_NAME) -> None:
+        self._model_name = model_name
+
+    def get_embedding(self, text: str) -> list[float]:
+        """Obtiene el embedding local de un texto dado."""
+        try:
+            vector = _load_local_model(self._model_name).encode(
+                text, normalize_embeddings=True
+            )
+            return [float(value) for value in vector]
+        except Exception as exc:
+            raise EmbeddingAPIError(f"Error getting local embedding: {exc}", exc)
 
 
 class GoogleEmbeddingClient:

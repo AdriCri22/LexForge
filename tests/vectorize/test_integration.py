@@ -36,7 +36,7 @@ class TestEndToEndWorkflow:
             ]
 
             # Mock the embedding API call at the client level
-            with patch('vectorize.internal.infrastructure.embedding.GoogleEmbeddingClient.get_embedding', return_value=[0.1, 0.2, 0.3]):
+            with patch('vectorize.internal.infrastructure.embedding.LocalEmbeddingClient.get_embedding', return_value=[0.1, 0.2, 0.3]):
                 # ACT
                 result = instance.vectorize_chunks(chunks, tmpdir_path, "test.pdf")
 
@@ -57,7 +57,7 @@ class TestEndToEndWorkflow:
             with open(output_files[0], "r", encoding="utf-8") as f:
                 data = json.load(f)
                 assert data["source_pdf"] == "test.pdf"
-                assert data["model"] == "gemini-1.5-flash"
+                assert data["model"] == "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
                 assert len(data["vectors"]) == 2
 
     def test_vectorize_file_workflow(self):
@@ -83,7 +83,7 @@ class TestEndToEndWorkflow:
             instance = Vectorization()
 
             # Mock the embedding API call at the client level
-            with patch('vectorize.internal.infrastructure.embedding.GoogleEmbeddingClient.get_embedding', return_value=[0.1, 0.2, 0.3]):
+            with patch('vectorize.internal.infrastructure.embedding.LocalEmbeddingClient.get_embedding', return_value=[0.1, 0.2, 0.3]):
                 # ACT
                 result = instance.vectorize_file(input_file, tmpdir_path)
 
@@ -130,7 +130,7 @@ class TestVectorizeBatchWorkflow:
             instance = Vectorization()
 
             # Mock the embedding API call at the client level
-            with patch('vectorize.internal.infrastructure.embedding.GoogleEmbeddingClient.get_embedding', return_value=[0.1, 0.2, 0.3]):
+            with patch('vectorize.internal.infrastructure.embedding.LocalEmbeddingClient.get_embedding', return_value=[0.1, 0.2, 0.3]):
                 # ACT
                 result = instance.run_batch(input_dir, output_dir)
 
@@ -159,7 +159,7 @@ class TestInterfaceContract:
         ]
 
         with tempfile.TemporaryDirectory() as tmpdir:
-            with patch('vectorize.internal.infrastructure.embedding.GoogleEmbeddingClient.get_embedding', return_value=[0.1, 0.2]):
+            with patch('vectorize.internal.infrastructure.embedding.LocalEmbeddingClient.get_embedding', return_value=[0.1, 0.2]):
                 # ACT
                 result = instance.vectorize_chunks(chunks, Path(tmpdir), "test.pdf")
 
@@ -189,7 +189,7 @@ class TestInterfaceContract:
 
             instance = Vectorization()
 
-            with patch('vectorize.internal.infrastructure.embedding.GoogleEmbeddingClient.get_embedding', return_value=[0.1, 0.2]):
+            with patch('vectorize.internal.infrastructure.embedding.LocalEmbeddingClient.get_embedding', return_value=[0.1, 0.2]):
                 # ACT
                 result = instance.vectorize_file(input_file, tmpdir_path)
 
@@ -217,7 +217,7 @@ class TestInterfaceContract:
 
             instance = Vectorization()
 
-            with patch('vectorize.internal.infrastructure.embedding.GoogleEmbeddingClient.get_embedding', return_value=[0.1, 0.2]):
+            with patch('vectorize.internal.infrastructure.embedding.LocalEmbeddingClient.get_embedding', return_value=[0.1, 0.2]):
                 # ACT
                 result = instance.run_batch(input_dir, output_dir)
 
@@ -238,7 +238,7 @@ class TestEdgeCases:
         instance = Vectorization()
 
         with tempfile.TemporaryDirectory() as tmpdir:
-            with patch('vectorize.internal.infrastructure.embedding.GoogleEmbeddingClient.get_embedding', return_value=[0.1, 0.2]):
+            with patch('vectorize.internal.infrastructure.embedding.LocalEmbeddingClient.get_embedding', return_value=[0.1, 0.2]):
                 # ACT
                 result = instance.vectorize_chunks([], Path(tmpdir), "test.pdf")
 
@@ -256,7 +256,7 @@ class TestEdgeCases:
         ]
 
         with tempfile.TemporaryDirectory() as tmpdir:
-            with patch('vectorize.internal.infrastructure.embedding.GoogleEmbeddingClient.get_embedding', return_value=[0.1, 0.2]):
+            with patch('vectorize.internal.infrastructure.embedding.LocalEmbeddingClient.get_embedding', return_value=[0.1, 0.2]):
                 # ACT
                 result = instance.vectorize_chunks(chunks, Path(tmpdir), "test.pdf")
 
