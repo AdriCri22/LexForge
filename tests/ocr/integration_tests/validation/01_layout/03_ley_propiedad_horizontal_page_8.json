@@ -1,0 +1,230 @@
+{
+  "image": "03_ley_propiedad_horizontal_page_8.png",
+  "width": 2067,
+  "height": 2924,
+  "regions": [
+    {
+      "order": 1,
+      "kind": "header",
+      "bbox": [
+        715.5,
+        100.7,
+        1349.9,
+        195.8
+      ],
+      "blocks": [
+        {
+          "label": "header",
+          "score": 0.647,
+          "bbox": [
+            715.5,
+            100.7,
+            1349.9,
+            195.8
+          ],
+          "model_order": 1
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "kind": "column",
+      "bbox": [
+        301.5,
+        298.9,
+        1760.2,
+        2703.6
+      ],
+      "blocks": [
+        {
+          "label": "text",
+          "score": 0.908,
+          "bbox": [
+            301.9,
+            298.9,
+            1759.1,
+            380.7
+          ],
+          "model_order": 2
+        },
+        {
+          "label": "paragraph_title",
+          "score": 0.776,
+          "bbox": [
+            305.8,
+            419.4,
+            602.3,
+            460.2
+          ],
+          "model_order": 3
+        },
+        {
+          "label": "text",
+          "score": 0.957,
+          "bbox": [
+            301.8,
+            481.6,
+            1757.8,
+            686.0
+          ],
+          "model_order": 4
+        },
+        {
+          "label": "text",
+          "score": 0.926,
+          "bbox": [
+            302.6,
+            689.5,
+            1757.2,
+            771.6
+          ],
+          "model_order": 5
+        },
+        {
+          "label": "text",
+          "score": 0.95,
+          "bbox": [
+            302.2,
+            774.7,
+            1758.1,
+            937.2
+          ],
+          "model_order": 6
+        },
+        {
+          "label": "text",
+          "score": 0.948,
+          "bbox": [
+            302.0,
+            940.6,
+            1760.0,
+            1102.7
+          ],
+          "model_order": 7
+        },
+        {
+          "label": "text",
+          "score": 0.951,
+          "bbox": [
+            302.2,
+            1106.3,
+            1758.4,
+            1270.2
+          ],
+          "model_order": 8
+        },
+        {
+          "label": "text",
+          "score": 0.962,
+          "bbox": [
+            301.7,
+            1273.2,
+            1760.2,
+            1563.2
+          ],
+          "model_order": 9
+        },
+        {
+          "label": "text",
+          "score": 0.959,
+          "bbox": [
+            302.2,
+            1565.5,
+            1759.4,
+            1812.8
+          ],
+          "model_order": 10
+        },
+        {
+          "label": "text",
+          "score": 0.96,
+          "bbox": [
+            302.7,
+            1816.1,
+            1759.3,
+            2021.4
+          ],
+          "model_order": 11
+        },
+        {
+          "label": "text",
+          "score": 0.955,
+          "bbox": [
+            302.0,
+            2023.3,
+            1759.9,
+            2230.4
+          ],
+          "model_order": 12
+        },
+        {
+          "label": "paragraph_title",
+          "score": 0.616,
+          "bbox": [
+            307.4,
+            2271.2,
+            580.8,
+            2311.2
+          ],
+          "model_order": 13
+        },
+        {
+          "label": "text",
+          "score": 0.805,
+          "bbox": [
+            365.5,
+            2330.4,
+            572.6,
+            2372.7
+          ],
+          "model_order": 14
+        },
+        {
+          "label": "paragraph_title",
+          "score": 0.667,
+          "bbox": [
+            307.3,
+            2412.8,
+            593.4,
+            2450.6
+          ],
+          "model_order": 15
+        },
+        {
+          "label": "text",
+          "score": 0.948,
+          "bbox": [
+            301.5,
+            2536.7,
+            1758.3,
+            2703.6
+          ],
+          "model_order": 16
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "kind": "footer",
+      "bbox": [
+        967.2,
+        2790.0,
+        1098.9,
+        2826.7
+      ],
+      "blocks": [
+        {
+          "label": "number",
+          "score": 0.803,
+          "bbox": [
+            967.2,
+            2790.0,
+            1098.9,
+            2826.7
+          ],
+          "model_order": 17
+        }
+      ]
+    }
+  ]
+}

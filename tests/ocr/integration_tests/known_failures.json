@@ -1,0 +1,188 @@
+[
+  {
+    "check": "huecos",
+    "name": "06_ordenanca_cales_canalitzacions_page_2",
+    "compared": 64,
+    "differences": [
+      "línea 25: falta hueco en la transcripción, antes de la línea 23 del Markdown: b) Tres funcionaris, dels quals dos seran tècnics …"
+    ],
+    "unmatched": [
+      "línea 12: Planificació",
+      "línea 53: b) urgents.",
+      "línea 64: b) especials.",
+      "línea 80: Cales"
+    ]
+  },
+  {
+    "check": "sangrias",
+    "name": "05_ordenanca_espais_verds_page_1",
+    "compared": 49,
+    "differences": [
+      "línea 8: esperado nivel 1 (4 espacios), leído nivel 0 en la línea 4 del Markdown: La interposició de qualsevol d'ambdós recursos no paralitzarà, …"
+    ],
+    "unmatched": [
+      "línea 5: Administración Local",
+      "línea 67: Aquestes proteccions seran retirades un cop conclouen les …"
+    ]
+  },
+  {
+    "check": "sangrias",
+    "name": "15_reglament_honors_distincions_page_1",
+    "compared": 8,
+    "differences": [
+      "línea 12: esperado nivel 1 (4 espacios), leído nivel 3 en la línea 11 del Markdown: - Medalla de la Ciutat",
+      "línea 16: esperado nivel 0 (2 espacios), leído nivel 2 en la línea 12 del Markdown: Aquest atorgaments poden ser referits tant a persones …"
+    ],
+    "unmatched": [
+      "línea 13: - Fill Predilecte de Badalona",
+      "línea 14: - Fill Adoptiu de Badalona",
+      "línea 15: - Medalla al Mèrit"
+    ]
+  },
+  {
+    "check": "texto",
+    "name": "04_ordenanca_activitats_page_1",
+    "compared": 56,
+    "differences": [
+      "línea 88: esperado … a activitats no classificades, l'obligació de [prèvia] obtenció de la llicència, se substituirà pel tràmit de comunicació. | leído … a activitats no classificades, l'obligació de [previa] obtenció de la llicència, se substituirà pel tràmit de comunicació."
+    ],
+    "unmatched": []
+  },
+  {
+    "check": "texto",
+    "name": "05_ordenanca_espais_verds_page_1",
+    "compared": 51,
+    "differences": [
+      "línea 8: esperado … que es demani dintre del termini [per a] interposar-lo, la suspensió de l'execució de … Llei 39/1988, reguladora de les Hisendes [Locals.] | leído … que es demani dintre del termini [per-a] interposar-lo, la suspensió de l'execució de … Llei 39/1988, reguladora de les Hisendes [∅]",
+      "línea 21: esperado … o reclamacions durant el tràmit d'informació [al públic,] l'esmentat acord esdevé definitiu, pel que … el text íntegre de la mateixa: [ORDENANÇA] D'ESPAIS VERDS | leído … o reclamacions durant el tràmit d'informació [al·públic,] l'esmentat acord esdevé definitiu, pel que … el text íntegre de la mateixa: [ÒRDENANÇA] D'ESPAIS VERDS",
+      "línea 23: esperado [CAPÍTOL] 1. DISPOSICIONS GENERALS . | leído [CÁPITÓL] 1. DISPOSICIONS GENERALS .",
+      "línea 41: esperado 1. L'àmbit d'aplicació d'aquesta ordenança comprèn aquelles plantacions realitzades i/o existents, [ja] sigui sobre sòl públic o [privat,] en terrenys qualificats com a no … | leído 1. L'àmbit d'aplicació d'aquesta ordenança comprèn aquelles plantacions realitzades i/o existents, [ia] sigui sobre sòl públic o [privat.] en terrenys qualificats com a no …",
+      "línea 49: esperado [CAPÍTOL] 3. ZONES VERDES EN ACTUACIONS URBANÍSTIQUES. | leído [CAPITOL] 3. ZONES VERDES EN ACTUACIONS URBANÍSTIQUES.",
+      "línea 66: esperado En qualsevol treball públic o privat, en [el] que les operacions o pasos de … en la forma indicada a l'annex [1.] | leído En qualsevol treball públic o privat, en [et] que les operacions o pasos de … en la forma indicada a l'annex [∅]"
+    ],
+    "unmatched": []
+  },
+  {
+    "check": "texto",
+    "name": "06_ordenanca_cales_canalitzacions_page_2",
+    "compared": 69,
+    "differences": [
+      "línea 5: esperado casos excepcionals i amb la llicència prèvia de la Comissió de Govern; la [concessió,] en tot cas, tindrà caràcter de … | leído casos excepcionals i amb la llicència prèvia de la Comissió de Govern; la [concessió;] en tot cas, tindrà caràcter de …",
+      "línea 47: esperado … concepte s'inclouran sempre les estacions de [transformació] i els pous de ventilació. | leído … concepte s'inclouran sempre les estacions de [tranformació] i els pous de ventilació."
+    ],
+    "unmatched": []
+  },
+  {
+    "check": "texto",
+    "name": "07_ordenanca_fires_artesanals_page_1",
+    "compared": 55,
+    "differences": [
+      "línea 45: esperado a) Document Nacional [d'Identitat.] | leído a) Document Nacional [d'Ídentitat.]",
+      "línea 52: esperado … Per tant, en el cas que [l'Ajuntament,] per una causa degudament justificada, acordi … | leído … Per tant, en el cas que [l'Ajuntàment,] per una causa degudament justificada, acordi …",
+      "línea 54: esperado 10. Es [podran] autoritzar, però, en casos de força … | leído 10. Es [podràn] autoritzar, però, en casos de força …",
+      "línea 60: esperado c) Mantenir la parada en bon estat de conservació i neteja, [tenint] cura que els productes exposats a la venda reuneixin unes condicions òptimes. | leído c) Mantenir la parada en bon estat de conservació i neteja, [tènint] cura que els productes exposats a la venda reuneixin unes condicions òptimes.",
+      "línea 62: esperado e) Complir les indicacions dels Tècnics municipals encarregats de la regulació, [vigilància] i inspecció del mercat. | leído e) Complir les indicacions dels Tècnics municipals encarregats de la regulació, [vigil·lància] i inspecció del mercat.",
+      "línea 65: esperado … preceptes d'aquesta Ordenança i totes les [ordres] i instruccions que dicti l'autoritat municipal. | leído … preceptes d'aquesta Ordenança i totes les [òrdres] i instruccions que dicti l'autoritat municipal."
+    ],
+    "unmatched": []
+  },
+  {
+    "check": "texto",
+    "name": "07_reglament_paragraf",
+    "compared": 6,
+    "differences": [
+      "línea 3: esperado 3.2. Fontaneria: Reparació i manteniment de cisternes, [aixetes,] fonts, boques de reg, desaigües, sanitaris, … | leído 3.2. Fontaneria: Reparació i manteniment de cisternes, [aixetas,] fonts, boques de reg, desaigües, sanitaris, …",
+      "línea 7: esperado d) Altres tasques [pròpies] de la seva categoria, en el … Oficials d'Oficis de l'Àrea de Serveis [Personals,] ja sigui en el mateix centre, … dependència dels serveis educatius de l'Àrea, [prèvia] comunicació a la direcció del centre, … causa de força major, si es [realitzés] en hores lectives del [centre.] | leído d) Altres tasques [preòpies] de la seva categoria, en el … Oficials d'Oficis de l'Àrea de Serveis [Penonals,] ja sigui en el mateix centre, … dependència dels serveis educatius de l'Àrea, [previa] comunicació a la direcció del centre, … causa de força major, si es [realitzes] en hores lectives del [∅]"
+    ],
+    "unmatched": []
+  },
+  {
+    "check": "texto",
+    "name": "08_ordenanca_guals_page_1",
+    "compared": 15,
+    "differences": [
+      "línea 9: esperado [CAPITOL] PRIMER | leído [CAPITOL.] PRIMER"
+    ],
+    "unmatched": []
+  },
+  {
+    "check": "texto",
+    "name": "09_ordenanca_mobiliari_urba_page_1",
+    "compared": 19,
+    "differences": [
+      "línea 7: esperado Donada la necessitat de mantenir el bon estat dels equipaments de mobiliari urbà [∅] d'aquesta ciutat s'ha procedit, per part … | leído Donada la necessitat de mantenir el bon estat dels equipaments de mobiliari urbà [i] d'aquesta ciutat s'ha procedit, per part …",
+      "línea 10: esperado Article 3. [És] obligat [respectar] la via pública tant pel que … conservació dels seus elements integrants. Es [respectaran] tots els elements de mobiliari urbà … que els pugui perjudicar, desmillorar o [embrutar.] | leído Article 3. [Es] obligat [respecter] la via pública tant pel que … conservació dels seus elements integrants. Es [respecteran] tots els elements de mobiliari urbà … que els pugui perjudicar, desmillorar o [∅]",
+      "línea 19: esperado … una vegada sigui publicat el text [íntegre] en el BUTLLETI | leído … una vegada sigui publicat el text [integre] en el BUTLLETI"
+    ],
+    "unmatched": []
+  },
+  {
+    "check": "texto",
+    "name": "10_ordenanca_neteja_page_1",
+    "compared": 60,
+    "differences": [
+      "línea 55: esperado … juny, es fa públic el text [íntegre] de la mateixa: | leído … juny, es fa públic el text [integre] de la mateixa:",
+      "línea 66: esperado … municipal, siguin realitzats per entitats públiques [o privades.] | leído … municipal, siguin realitzats per entitats públiques [∅]",
+      "línea 68: esperado … runes, rebles i altres materials similars [o] assimilables, produïts com conseqüència d'obres, construccions i enderrocs. | leído … runes, rebles i altres materials similars [○] assimilables, produïts com conseqüència d'obres, construccions i enderrocs.",
+      "línea 83: esperado … pública, presenciïn o en tinguin un [coneixement] cert de qui l'hagués comès. | leído … pública, presenciïn o en tinguin un [conelxement] cert de qui l'hagués comès.",
+      "línea 97: esperado … amb la finalitat de fomentar, en [allò] que fa referència a la neteja … | leído … amb la finalitat de fomentar, en [aliò] que fa referència a la neteja …",
+      "línea 98: esperado … es desenvolupin per iniciativa dels particulars [o] d'entitats ciutadanes, fomentant les actuacions que … | leído … es desenvolupin per iniciativa dels particulars [∅] d'entitats ciutadanes, fomentant les actuacions que …"
+    ],
+    "unmatched": []
+  },
+  {
+    "check": "texto",
+    "name": "11_neteja_tres_columnes",
+    "compared": 14,
+    "differences": [
+      "línea 3: esperado a) [Finançament bàsic:] Obra finançada per l'Ajuntament de Badalona, … | leído a) [Rinançament basic:] Obra finançada per l'Ajuntament de Badalona, …"
+    ],
+    "unmatched": []
+  },
+  {
+    "check": "texto",
+    "name": "12_reglament_dos_columnes",
+    "compared": 5,
+    "differences": [
+      "línea 7: esperado … d'Oficis elaborat per l'Oficina Estructural de [l'Àrea] de Serveis Personals que té per … d'ofici adscrits a l'oficina estructural de [l'Àrea] de Serveis Personals d'aquest Ajuntament, per … | leído … d'Oficis elaborat per l'Oficina Estructural de [l'Area] de Serveis Personals que té per … d'ofici adscrits a l'oficina estructural de [l'Area] de Serveis Personals d'aquest Ajuntament, per …",
+      "línea 9: esperado … del lloc de treball en condicions [d'igualtat] d'accés, la transparència en el procés … | leído … del lloc de treball en condicions [d'igualitat] d'accés, la transparència en el procés …",
+      "línea 11: esperado … d'un oficial d'oficis de les modalitats [b), c), d),] i [e),] s'adoptarà prèvia instrucció del [corresponent] expedient, on es | leído … d'un oficial d'oficis de les modalitats [bi., ci., di.,] i [el,] s'adoptarà prèvia instrucció del [coresponten] expedient, on es"
+    ],
+    "unmatched": []
+  },
+  {
+    "check": "texto",
+    "name": "12_reglament_oficials_oficis_page_2",
+    "compared": 48,
+    "differences": [
+      "línea 16: esperado … c) amb caràcter general i a [títol] indicatiu, són: | leído … c) amb caràcter general i a [titol] indicatiu, són:",
+      "línea 20: esperado 3. Controlar, diàriament, abans de finalitzar la jornada laboral, les [condicions] de les aixetes, sanitaris, llums, estufes, etc. | leído 3. Controlar, diàriament, abans de finalitzar la jornada laboral, les [condiciones] de les aixetes, sanitaris, llums, estufes, etc.",
+      "línea 22: esperado b) Atenció al manteniment del centre que, en tot cas, comprendrà les feines [següents:] | leído b) Atenció al manteniment del centre que, en tot cas, comprendrà les feines [seguents:]",
+      "línea 24: esperado … tallar les branques que puguin portar [perill] als alumnes; i [vetllar] per la conservació de les eines i utillatge de manteniment. | leído … tallar les branques que puguin portar [penill] als alumnes; i [vetillar] per la conservació de les eines i utillatge de manteniment.",
+      "línea 25: esperado … i desperfectes que per les seves [característiques] no requereixin de personal especialitzat, o … | leído … i desperfectes que per les seves [caracteristiques] no requereixin de personal especialitzat, o …",
+      "línea 28: esperado 3.2. Fontaneria: Reparació i manteniment de cisternes, aixetes, fonts, boques de [reg,] desaigües, sanitaris, reposició de rajoles, lavabos, WC, [etc.;] així com posar en [marxa] i tancar la calefacció, supervisar diàriament … | leído 3.2. Fontaneria: Reparació i manteniment de cisternes, aixetes, fonts, boques de [reg.] desaigües, sanitaris, reposició de rajoles, lavabos, WC, [etc;] així com posar en [marca] i tancar la calefacció, supervisar diàriament …",
+      "línea 32: esperado d) Altres tasques [pròpies] de la seva categoria, en el … pel Cap dels Oficials d'Oficis de [l'Àrea] de Serveis Personals, ja sigui en … altre dependència dels serveis educatius de [l'Àrea,] prèvia comunicació a la direcció del … | leído d) Altres tasques [peòpies] de la seva categoria, en el … pel Cap dels Oficials d'Oficis de [l'Area] de Serveis Personals, ja sigui en … altre dependència dels serveis educatius de [l'Area,] prèvia comunicació a la direcció del …",
+      "línea 37: esperado [-Trasllat] en [l'interior] del centre de material mobiliari. | leído [∅] en [l'intenor] del centre de material mobiliari.",
+      "línea 38: esperado [-Transmissió] d'avisos relacionats amb el servei educatiu. | leído [Transmissió] d'avisos relacionats amb el servei educatiu.",
+      "línea 39: esperado [-Trasllat] de documents. | leído [∅] de documents.",
+      "línea 40: esperado [-Manipulació] dels aparells de reprografia que disposi … | leído [Manipulació] dels aparells de reprografia que disposi …",
+      "línea 42: esperado … de l'Àrea de Serveis Personals. En [qualsevol] cas, els conflictes seran resolts en … | leído … de l'Àrea de Serveis Personals. En [quasevol] cas, els conflictes seran resolts en …",
+      "línea 44: esperado Article [7] | leído Article [∅]",
+      "línea 51: esperado El fet de gaudir de casa-habitació, [concedit] amb l'única finalitat de facilitar l'acompliment … caràcter administratiu inherent a l'exercici del [càrrec] en el lloc de treball concret, … Corporacions Locals, sense que es puguin [invocar,] en cap cas, relacions [jurídiques] d'altre ordre. | leído El fet de gaudir de casa-habitació, [concedea] amb l'única finalitat de facilitar l'acompliment … caràcter administratiu inherent a l'exercici del [càmec] en el lloc de treball concret, … Corporacions Locals, sense que es puguin [imvocar,] en cap cas, relacions [juridíques] d'altre ordre.",
+      "línea 59: esperado … Serveis Personals determinarà les seves tasques [específiques] mitjançant un pla de treball pel període que es determini. | leído … Serveis Personals determinarà les seves tasques [especifiques] mitjançant un pla de treball pel període que es determini.",
+      "línea 63: esperado 1. Els oficials d'oficis de la modalitat [d),] que formin part de l'equip especialitzat de manteniment, ho seran de les [especialitats] següents: electricitat, fontaneria, fusteria, soldadura, treballs … | leído 1. Els oficials d'oficis de la modalitat [d,] que formin part de l'equip especialitzat de manteniment, ho seran de les [especilitats] següents: electricitat, fontaneria, fusteria, soldadura, treballs …",
+      "línea 64: esperado … la intervenció que es realitzi. Així [mateix,] podran ajudar a altres oficials d'oficis … | leído … la intervenció que es realitzi. Així [mateix] podran ajudar a altres oficials d'oficis …",
+      "línea 65: esperado 2. L'equip comptarà amb un taller, ubicat preferentment als locals del magatzem de [l'Àrea] i tindrà a la seva disposició … la seva presència. En aquest taller [s'arranjaran] els materials que no puguin ser reparats en el seu lloc. Disposaran també | leído 2. L'equip comptarà amb un taller, ubicat preferentment als locals del magatzem de [l'àrea] i tindrà a la seva disposició … la seva presència. En aquest taller [arranjaran] els materials que no puguin ser reparats en el seu lloc. Disposaran també"
+    ],
+    "unmatched": []
+  },
+  {
+    "check": "texto",
+    "name": "15_reglament_honors_distincions_page_1",
+    "compared": 13,
+    "differences": [
+      "línea 3: esperado [-1-] | leído [1]"
+    ],
+    "unmatched": []
+  }
+]

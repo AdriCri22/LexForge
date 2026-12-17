@@ -1,0 +1,39 @@
+# Entornos y cachés de Python
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Metadatos de macOS (AppleDouble, Finder)
+._*
+.DS_Store
+
+# Temporales y editor
+.tmp_*/
+*.log
+.zed/
+.idea/
+.vscode/
+
+# Binarios y modelos locales descargados
+
+tools/llama/bin/
+tools/models/
+
+# Modelos y salidas generadas
+
+outputs/
+output/
+custom_output/
+tessdata/
+*.traineddata
+PDFs/**/*.md
+tests/ocr/integration_tests/outputs/
+tests/ocr/component_tests/outputs/
+tests/ocr/integration_tests/failures.db*

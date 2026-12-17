@@ -1,0 +1,174 @@
+{
+  "image": "15_reglament_honors_distincions_page_1.png",
+  "width": 1819,
+  "height": 2573,
+  "regions": [
+    {
+      "order": 1,
+      "kind": "header",
+      "bbox": [
+        1519.4,
+        109.2,
+        1547.8,
+        142.0
+      ],
+      "blocks": [
+        {
+          "label": "number",
+          "score": 0.646,
+          "bbox": [
+            1519.4,
+            109.2,
+            1547.8,
+            142.0
+          ],
+          "model_order": 2
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "kind": "column",
+      "bbox": [
+        247.0,
+        261.7,
+        1564.6,
+        2249.0
+      ],
+      "blocks": [
+        {
+          "label": "header",
+          "score": 0.791,
+          "bbox": [
+            719.7,
+            261.7,
+            1083.8,
+            301.9
+          ],
+          "model_order": 1
+        },
+        {
+          "label": "header",
+          "score": 0.68,
+          "bbox": [
+            323.1,
+            345.4,
+            1489.6,
+            385.5
+          ],
+          "model_order": 3
+        },
+        {
+          "label": "text",
+          "score": 0.952,
+          "bbox": [
+            248.2,
+            471.6,
+            1564.4,
+            810.7
+          ],
+          "model_order": 4
+        },
+        {
+          "label": "text",
+          "score": 0.938,
+          "bbox": [
+            248.6,
+            849.9,
+            1563.7,
+            1020.2
+          ],
+          "model_order": 5
+        },
+        {
+          "label": "text",
+          "score": 0.83,
+          "bbox": [
+            467.4,
+            1020.9,
+            896.1,
+            1060.4
+          ],
+          "model_order": 6
+        },
+        {
+          "label": "text",
+          "score": 0.82,
+          "bbox": [
+            466.8,
+            1064.0,
+            1015.9,
+            1103.7
+          ],
+          "model_order": 7
+        },
+        {
+          "label": "text",
+          "score": 0.817,
+          "bbox": [
+            467.2,
+            1105.8,
+            983.2,
+            1146.2
+          ],
+          "model_order": 8
+        },
+        {
+          "label": "text",
+          "score": 0.791,
+          "bbox": [
+            466.3,
+            1148.4,
+            834.0,
+            1187.5
+          ],
+          "model_order": 9
+        },
+        {
+          "label": "text",
+          "score": 0.894,
+          "bbox": [
+            248.5,
+            1190.1,
+            1562.7,
+            1275.8
+          ],
+          "model_order": 10
+        },
+        {
+          "label": "text",
+          "score": 0.958,
+          "bbox": [
+            247.0,
+            1315.8,
+            1563.7,
+            1575.7
+          ],
+          "model_order": 11
+        },
+        {
+          "label": "text",
+          "score": 0.961,
+          "bbox": [
+            247.9,
+            1610.5,
+            1563.9,
+            1948.9
+          ],
+          "model_order": 12
+        },
+        {
+          "label": "text",
+          "score": 0.957,
+          "bbox": [
+            247.4,
+            1989.2,
+            1564.6,
+            2249.0
+          ],
+          "model_order": 13
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lexforge"
+version = "0.1.0"
+description = "Conversión por capas de PDF jurídicos a Markdown"
+requires-python = ">=3.11"
+dependencies = [
+    "PyMuPDF>=1.24,<2",
+    "Pillow>=10.0",
+    "langdetect>=1.0.9",
+    "wordfreq>=3.1",
+    "rapidfuzz>=3.0",
+    "numpy>=1.26",
+    "opencv-python-headless>=4.8",
+    "surya-ocr>=0.24",
+    "paddleocr>=3.4",
+    "google-genai>=0.3.0",
+]
+
+[project.optional-dependencies]
+neural = [
+    "transformers>=5",
+    "torch",
+    "torchvision",
+]
+embeddings = [
+    "sentence-transformers>=2.2",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov",
+    "ruff",
+    "mypy",
+]
+
+[project.scripts]
+lexforge = "cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pyright]
+extraPaths = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

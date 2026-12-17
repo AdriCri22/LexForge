@@ -1,0 +1,185 @@
+{
+  "image": "13_reglament_consell_escolar_page_3.png",
+  "width": 1819,
+  "height": 2573,
+  "regions": [
+    {
+      "order": 1,
+      "kind": "column",
+      "bbox": [
+        249.5,
+        386.3,
+        1566.3,
+        2339.7
+      ],
+      "blocks": [
+        {
+          "label": "paragraph_title",
+          "score": 0.845,
+          "bbox": [
+            252.3,
+            386.3,
+            431.7,
+            435.6
+          ],
+          "model_order": 1
+        },
+        {
+          "label": "text",
+          "score": 0.914,
+          "bbox": [
+            249.5,
+            580.3,
+            1566.3,
+            714.7
+          ],
+          "model_order": 2
+        },
+        {
+          "label": "paragraph_title",
+          "score": 0.861,
+          "bbox": [
+            253.2,
+            837.1,
+            557.7,
+            886.6
+          ],
+          "model_order": 3
+        },
+        {
+          "label": "paragraph_title",
+          "score": 0.72,
+          "bbox": [
+            251.4,
+            935.1,
+            420.3,
+            983.1
+          ],
+          "model_order": 4
+        },
+        {
+          "label": "text",
+          "score": 0.895,
+          "bbox": [
+            249.9,
+            1030.8,
+            1565.8,
+            1119.9
+          ],
+          "model_order": 5
+        },
+        {
+          "label": "text",
+          "score": 0.935,
+          "bbox": [
+            252.1,
+            1158.3,
+            1564.6,
+            1289.2
+          ],
+          "model_order": 6
+        },
+        {
+          "label": "text",
+          "score": 0.908,
+          "bbox": [
+            252.9,
+            1326.8,
+            1563.8,
+            1417.3
+          ],
+          "model_order": 7
+        },
+        {
+          "label": "text",
+          "score": 0.9,
+          "bbox": [
+            252.4,
+            1453.4,
+            1565.9,
+            1539.8
+          ],
+          "model_order": 8
+        },
+        {
+          "label": "text",
+          "score": 0.898,
+          "bbox": [
+            252.4,
+            1579.4,
+            1564.0,
+            1667.1
+          ],
+          "model_order": 9
+        },
+        {
+          "label": "text",
+          "score": 0.955,
+          "bbox": [
+            251.6,
+            1707.0,
+            1566.0,
+            1923.1
+          ],
+          "model_order": 10
+        },
+        {
+          "label": "text",
+          "score": 0.91,
+          "bbox": [
+            251.6,
+            1959.1,
+            1563.3,
+            2049.0
+          ],
+          "model_order": 11
+        },
+        {
+          "label": "text",
+          "score": 0.914,
+          "bbox": [
+            252.1,
+            2086.2,
+            1563.5,
+            2174.2
+          ],
+          "model_order": 12
+        },
+        {
+          "label": "text",
+          "score": 0.926,
+          "bbox": [
+            250.2,
+            2213.0,
+            1564.8,
+            2339.7
+          ],
+          "model_order": 13
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "kind": "footer",
+      "bbox": [
+        898.2,
+        2430.2,
+        920.5,
+        2457.9
+      ],
+      "blocks": [
+        {
+          "label": "number",
+          "score": 0.69,
+          "bbox": [
+            898.2,
+            2430.2,
+            920.5,
+            2457.9
+          ],
+          "model_order": 14
+        }
+      ]
+    }
+  ]
+}

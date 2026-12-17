@@ -1,0 +1,141 @@
+{
+  "image": "08_ordenanca_guals_page_1.png",
+  "width": 5489,
+  "height": 8007,
+  "regions": [
+    {
+      "order": 1,
+      "kind": "header",
+      "bbox": [
+        370.3,
+        138.3,
+        2016.9,
+        558.9
+      ],
+      "blocks": [
+        {
+          "label": "header",
+          "score": 0.764,
+          "bbox": [
+            370.3,
+            138.3,
+            2016.9,
+            558.9
+          ],
+          "model_order": 1
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "kind": "column",
+      "bbox": [
+        144.8,
+        1354.3,
+        5238.0,
+        7207.6
+      ],
+      "blocks": [
+        {
+          "label": "doc_title",
+          "score": 0.58,
+          "bbox": [
+            2082.8,
+            1354.3,
+            3342.1,
+            1501.7
+          ],
+          "model_order": 2
+        },
+        {
+          "label": "text",
+          "score": 0.506,
+          "bbox": [
+            165.5,
+            2916.9,
+            5238.0,
+            3354.9
+          ],
+          "model_order": 3
+        },
+        {
+          "label": "text",
+          "score": 0.554,
+          "bbox": [
+            161.8,
+            3568.0,
+            5232.2,
+            4027.1
+          ],
+          "model_order": 4
+        },
+        {
+          "label": "text",
+          "score": 0.57,
+          "bbox": [
+            152.7,
+            4242.4,
+            5217.5,
+            4550.4
+          ],
+          "model_order": 5
+        },
+        {
+          "label": "text",
+          "score": 0.644,
+          "bbox": [
+            444.9,
+            4636.9,
+            4053.6,
+            4816.6
+          ],
+          "model_order": 6
+        },
+        {
+          "label": "text",
+          "score": 0.621,
+          "bbox": [
+            148.7,
+            4902.7,
+            5210.0,
+            5216.1
+          ],
+          "model_order": 7
+        },
+        {
+          "label": "text",
+          "score": 0.616,
+          "bbox": [
+            147.8,
+            5427.3,
+            5205.9,
+            5866.2
+          ],
+          "model_order": 8
+        },
+        {
+          "label": "text",
+          "score": 0.569,
+          "bbox": [
+            146.3,
+            6092.1,
+            5211.3,
+            6558.2
+          ],
+          "model_order": 9
+        },
+        {
+          "label": "text",
+          "score": 0.571,
+          "bbox": [
+            144.8,
+            6744.4,
+            5208.8,
+            7207.6
+          ],
+          "model_order": 10
+        }
+      ]
+    }
+  ]
+}

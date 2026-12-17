@@ -1,0 +1,45 @@
+# Dependencias principales del proyecto LexForge
+PyMuPDF>=1.24,<2
+Pillow>=10.0
+langdetect>=1.0.9
+wordfreq>=3.1
+# Distancia de edición de las métricas del OCR (CER, WER).
+rapidfuzz>=3.0
+# Preprocesado de imagen (enderezado, rayas, reescalado).
+numpy>=1.26
+opencv-python-headless>=4.8
+# Renglones de cada parte de la página (PP-OCRv6, ocr.internal.line_detector).
+# PaddleOCR necesita PaddlePaddle (Python 3.11-3.13), que se instala aparte:
+#   GPU (CUDA 12.6): pip install paddlepaddle-gpu==3.3.1 -i https://www.paddlepaddle.org.cn/packages/stable/cu126/
+#   CPU:             pip install paddlepaddle==3.3.1
+# Con PyTorch también en GPU (requirements-neural.txt), las dos bibliotecas cargan
+# cuDNN en el mismo proceso y tiene que ser la misma versión que trae PyTorch:
+#   python -c "import torch; print(torch.backends.cudnn.version())"   # 91900 -> 9.19.0
+#   pip install --no-deps nvidia-cudnn-cu12==9.19.0.56
+# El texto lo lee Surya OCR 2.5 con llama-server y los GGUF de tools/models/
+# (tools/llama/bin/llama-server y tools/models/surya-2.5-*.gguf).
+surya-ocr>=0.24
+paddleocr>=3.4
+# Google GenAI para embeddings (vectorize module)
+google-genai>=0.3.0
+pytest>=8.0
+
+# --- Dependencias opcionales para modelos neuronales del módulo OCR ---
+# Instalar con: pip install -e ".[neural]"
+#
+# PP-DocLayoutV3: partes de la página (cabecera, columnas, pie) en orden de
+# lectura (ocr.internal.regions). El modelo se registra en transformers 5 y
+# corre con PyTorch. Sin ellos, cada página se lee como una sola parte.
+# En GPU (NVIDIA, controlador con CUDA 12.8 o superior) PyTorch se instala desde
+# su índice; con CPU cada página tarda ~13 s más:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+# transformers>=5
+# torch
+# torchvision
+
+# --- Dependencias opcionales para embeddings locales ---
+# Instalar con: pip install -e ".[embeddings]"
+#
+# sentence-transformers para embeddings locales multilingües
+# (útil para desarrollo sin API key de Google)
+# sentence-transformers>=2.2

@@ -1,0 +1,528 @@
+{
+  "image": "04_ordenanca_activitats_page_1.png",
+  "width": 2067,
+  "height": 2923,
+  "regions": [
+    {
+      "order": 1,
+      "kind": "header",
+      "bbox": [
+        170.6,
+        68.7,
+        1979.5,
+        190.8
+      ],
+      "blocks": [
+        {
+          "label": "header",
+          "score": 0.827,
+          "bbox": [
+            664.4,
+            68.7,
+            1473.7,
+            110.1
+          ],
+          "model_order": 2
+        },
+        {
+          "label": "header",
+          "score": 0.77,
+          "bbox": [
+            170.6,
+            72.4,
+            427.3,
+            110.9
+          ],
+          "model_order": 1
+        },
+        {
+          "label": "header",
+          "score": 0.667,
+          "bbox": [
+            1791.3,
+            76.1,
+            1979.5,
+            111.2
+          ],
+          "model_order": 3
+        },
+        {
+          "label": "header",
+          "score": 0.64,
+          "bbox": [
+            893.4,
+            149.6,
+            1256.3,
+            190.8
+          ],
+          "model_order": 4
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "kind": "column",
+      "bbox": [
+        171.6,
+        297.1,
+        770.3,
+        2547.0
+      ],
+      "blocks": [
+        {
+          "label": "doc_title",
+          "score": 0.652,
+          "bbox": [
+            339.5,
+            297.1,
+            581.3,
+            335.8
+          ],
+          "model_order": 5
+        },
+        {
+          "label": "image",
+          "score": 0.564,
+          "bbox": [
+            262.5,
+            344.1,
+            324.7,
+            420.3
+          ],
+          "model_order": 6
+        },
+        {
+          "label": "paragraph_title",
+          "score": 0.554,
+          "bbox": [
+            402.5,
+            456.2,
+            523.3,
+            495.4
+          ],
+          "model_order": 7
+        },
+        {
+          "label": "text",
+          "score": 0.846,
+          "bbox": [
+            171.6,
+            514.0,
+            751.3,
+            1025.4
+          ],
+          "model_order": 8
+        },
+        {
+          "label": "paragraph_title",
+          "score": 0.607,
+          "bbox": [
+            175.6,
+            1273.2,
+            510.6,
+            1304.7
+          ],
+          "model_order": 9
+        },
+        {
+          "label": "text",
+          "score": 0.922,
+          "bbox": [
+            174.3,
+            1312.5,
+            758.0,
+            1536.8
+          ],
+          "model_order": 10
+        },
+        {
+          "label": "text",
+          "score": 0.868,
+          "bbox": [
+            176.4,
+            1537.8,
+            758.4,
+            1633.0
+          ],
+          "model_order": 11
+        },
+        {
+          "label": "text",
+          "score": 0.946,
+          "bbox": [
+            177.6,
+            1634.8,
+            763.4,
+            2016.4
+          ],
+          "model_order": 12
+        },
+        {
+          "label": "text",
+          "score": 0.937,
+          "bbox": [
+            179.3,
+            2018.0,
+            766.2,
+            2402.0
+          ],
+          "model_order": 13
+        },
+        {
+          "label": "paragraph_title",
+          "score": 0.576,
+          "bbox": [
+            184.0,
+            2409.2,
+            300.5,
+            2438.6
+          ],
+          "model_order": 14
+        },
+        {
+          "label": "text",
+          "score": 0.805,
+          "bbox": [
+            185.8,
+            2477.9,
+            770.3,
+            2547.0
+          ],
+          "model_order": 15
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "kind": "column",
+      "bbox": [
+        786.3,
+        298.1,
+        1387.8,
+        2523.8
+      ],
+      "blocks": [
+        {
+          "label": "text",
+          "score": 0.934,
+          "bbox": [
+            786.3,
+            298.1,
+            1363.8,
+            687.9
+          ],
+          "model_order": 16
+        },
+        {
+          "label": "paragraph_title",
+          "score": 0.642,
+          "bbox": [
+            789.4,
+            692.6,
+            906.8,
+            722.3
+          ],
+          "model_order": 17
+        },
+        {
+          "label": "paragraph_title",
+          "score": 0.662,
+          "bbox": [
+            792.2,
+            726.6,
+            1038.9,
+            758.0
+          ],
+          "model_order": 18
+        },
+        {
+          "label": "text",
+          "score": 0.934,
+          "bbox": [
+            789.2,
+            764.4,
+            1367.7,
+            1021.1
+          ],
+          "model_order": 19
+        },
+        {
+          "label": "text",
+          "score": 0.903,
+          "bbox": [
+            790.9,
+            1022.1,
+            1370.8,
+            1214.9
+          ],
+          "model_order": 20
+        },
+        {
+          "label": "paragraph_title",
+          "score": 0.639,
+          "bbox": [
+            794.5,
+            1221.1,
+            911.7,
+            1250.1
+          ],
+          "model_order": 21
+        },
+        {
+          "label": "paragraph_title",
+          "score": 0.661,
+          "bbox": [
+            796.0,
+            1253.3,
+            1140.5,
+            1285.2
+          ],
+          "model_order": 22
+        },
+        {
+          "label": "text",
+          "score": 0.939,
+          "bbox": [
+            792.5,
+            1293.0,
+            1374.7,
+            1678.1
+          ],
+          "model_order": 23
+        },
+        {
+          "label": "text",
+          "score": 0.918,
+          "bbox": [
+            797.2,
+            1678.7,
+            1379.7,
+            2060.8
+          ],
+          "model_order": 24
+        },
+        {
+          "label": "paragraph_title",
+          "score": 0.589,
+          "bbox": [
+            803.0,
+            2066.7,
+            1148.7,
+            2098.8
+          ],
+          "model_order": 25
+        },
+        {
+          "label": "text",
+          "score": 0.919,
+          "bbox": [
+            800.1,
+            2107.0,
+            1384.6,
+            2266.4
+          ],
+          "model_order": 26
+        },
+        {
+          "label": "text",
+          "score": 0.921,
+          "bbox": [
+            802.1,
+            2266.4,
+            1387.5,
+            2489.1
+          ],
+          "model_order": 27
+        },
+        {
+          "label": "text",
+          "score": 0.774,
+          "bbox": [
+            838.9,
+            2490.2,
+            1387.8,
+            2523.8
+          ],
+          "model_order": 28
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "kind": "column",
+      "bbox": [
+        1398.1,
+        299.1,
+        2004.4,
+        2474.6
+      ],
+      "blocks": [
+        {
+          "label": "text",
+          "score": 0.913,
+          "bbox": [
+            1398.1,
+            299.1,
+            1985.3,
+            624.3
+          ],
+          "model_order": 29
+        },
+        {
+          "label": "paragraph_title",
+          "score": 0.528,
+          "bbox": [
+            1403.0,
+            630.1,
+            1516.2,
+            661.1
+          ],
+          "model_order": 30
+        },
+        {
+          "label": "text",
+          "score": 0.833,
+          "bbox": [
+            1401.3,
+            731.9,
+            1987.1,
+            862.3
+          ],
+          "model_order": 31
+        },
+        {
+          "label": "text",
+          "score": 0.839,
+          "bbox": [
+            1402.8,
+            972.6,
+            1990.2,
+            1174.2
+          ],
+          "model_order": 32
+        },
+        {
+          "label": "paragraph_title",
+          "score": 0.529,
+          "bbox": [
+            1408.7,
+            1173.1,
+            1520.3,
+            1202.9
+          ],
+          "model_order": 33
+        },
+        {
+          "label": "text",
+          "score": 0.924,
+          "bbox": [
+            1406.6,
+            1276.7,
+            1994.1,
+            1535.0
+          ],
+          "model_order": 34
+        },
+        {
+          "label": "text",
+          "score": 0.886,
+          "bbox": [
+            1412.4,
+            1611.3,
+            1995.4,
+            1738.2
+          ],
+          "model_order": 35
+        },
+        {
+          "label": "text",
+          "score": 0.544,
+          "bbox": [
+            1417.4,
+            1882.5,
+            1814.0,
+            1912.9
+          ],
+          "model_order": 36
+        },
+        {
+          "label": "text",
+          "score": 0.767,
+          "bbox": [
+            1417.0,
+            2024.0,
+            1998.4,
+            2116.8
+          ],
+          "model_order": 37
+        },
+        {
+          "label": "text",
+          "score": 0.648,
+          "bbox": [
+            1451.8,
+            2119.1,
+            1746.9,
+            2151.8
+          ],
+          "model_order": 38
+        },
+        {
+          "label": "text",
+          "score": 0.674,
+          "bbox": [
+            1451.7,
+            2153.1,
+            1712.1,
+            2183.8
+          ],
+          "model_order": 39
+        },
+        {
+          "label": "text",
+          "score": 0.788,
+          "bbox": [
+            1421.6,
+            2184.1,
+            2002.3,
+            2249.6
+          ],
+          "model_order": 40
+        },
+        {
+          "label": "text",
+          "score": 0.811,
+          "bbox": [
+            1420.3,
+            2249.5,
+            2002.5,
+            2310.9
+          ],
+          "model_order": 41
+        },
+        {
+          "label": "text",
+          "score": 0.625,
+          "bbox": [
+            1454.5,
+            2312.3,
+            2002.6,
+            2346.1
+          ],
+          "model_order": 42
+        },
+        {
+          "label": "text",
+          "score": 0.798,
+          "bbox": [
+            1421.3,
+            2349.3,
+            2004.4,
+            2474.6
+          ],
+          "model_order": 43
+        }
+      ]
+    }
+  ]
+}
