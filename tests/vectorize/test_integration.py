@@ -12,10 +12,13 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 from vectorize.base import Vectorization
+from vectorize.internal.application.ports import EmbeddingClient
 from vectorize.internal.application.use_cases import (
     VectorizeChunksUseCase,
 )
 from vectorize.internal.infrastructure.persistence import FileVectorizationWriter
+
+LOCAL_MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
 
 class TestEndToEndWorkflow:
@@ -28,7 +31,7 @@ class TestEndToEndWorkflow:
             tmpdir_path = Path(tmpdir)
 
             # Create instance with mocked embedding
-            instance = Vectorization()
+            instance = Vectorization(model_name=LOCAL_MODEL_NAME)
 
             chunks = [
                 {"text": "Test chunk 1", "size": 10, "start_paragraph": "Test"},
@@ -74,13 +77,13 @@ class TestEndToEndWorkflow:
                     {"text": "Chunk 1", "size": 10, "start_paragraph": "Chunk 1"},
                     {"text": "Chunk 2", "size": 10, "start_paragraph": "Chunk 2"},
                 ],
-                "chunk_size": 512,
-                "overlap": 50,
+                "chunk_size": 300,
+                "overlap": 40,
             }
             input_file.write_text(json.dumps(input_data))
 
             # Create instance with mocked embedding
-            instance = Vectorization()
+            instance = Vectorization(model_name=LOCAL_MODEL_NAME)
 
             # Mock the embedding API call at the client level
             with patch('vectorize.internal.infrastructure.embedding.LocalEmbeddingClient.get_embedding', return_value=[0.1, 0.2, 0.3]):
@@ -121,13 +124,13 @@ class TestVectorizeBatchWorkflow:
                     "chunks": [
                         {"text": f"Chunk 1 from {i}", "size": 10, "start_paragraph": "Chunk 1"},
                     ],
-                    "chunk_size": 512,
-                    "overlap": 50,
+                    "chunk_size": 300,
+                    "overlap": 40,
                 }
                 input_file.write_text(json.dumps(input_data))
 
             # Create instance with mocked embedding
-            instance = Vectorization()
+            instance = Vectorization(model_name=LOCAL_MODEL_NAME)
 
             # Mock the embedding API call at the client level
             with patch('vectorize.internal.infrastructure.embedding.LocalEmbeddingClient.get_embedding', return_value=[0.1, 0.2, 0.3]):
@@ -153,7 +156,7 @@ class TestInterfaceContract:
     def test_vectorize_chunks_contract(self):
         """Test that vectorize_chunks returns expected structure."""
         # ARRANGE
-        instance = Vectorization()
+        instance = Vectorization(model_name=LOCAL_MODEL_NAME)
         chunks = [
             {"text": "Test chunk", "size": 10, "start_paragraph": "Test"},
         ]
@@ -187,7 +190,7 @@ class TestInterfaceContract:
             }
             input_file.write_text(json.dumps(input_data))
 
-            instance = Vectorization()
+            instance = Vectorization(model_name=LOCAL_MODEL_NAME)
 
             with patch('vectorize.internal.infrastructure.embedding.LocalEmbeddingClient.get_embedding', return_value=[0.1, 0.2]):
                 # ACT
@@ -215,7 +218,7 @@ class TestInterfaceContract:
             }
             input_file.write_text(json.dumps(input_data))
 
-            instance = Vectorization()
+            instance = Vectorization(model_name=LOCAL_MODEL_NAME)
 
             with patch('vectorize.internal.infrastructure.embedding.LocalEmbeddingClient.get_embedding', return_value=[0.1, 0.2]):
                 # ACT
@@ -235,7 +238,7 @@ class TestEdgeCases:
     def test_empty_chunks(self):
         """Test vectorizing empty chunks list."""
         # ARRANGE
-        instance = Vectorization()
+        instance = Vectorization(model_name=LOCAL_MODEL_NAME)
 
         with tempfile.TemporaryDirectory() as tmpdir:
             with patch('vectorize.internal.infrastructure.embedding.LocalEmbeddingClient.get_embedding', return_value=[0.1, 0.2]):
@@ -249,7 +252,7 @@ class TestEdgeCases:
     def test_chunks_with_empty_text(self):
         """Test vectorizing chunks with empty text."""
         # ARRANGE
-        instance = Vectorization()
+        instance = Vectorization(model_name=LOCAL_MODEL_NAME)
         chunks = [
             {"text": "", "size": 0, "start_paragraph": ""},
             {"text": "Valid chunk", "size": 10, "start_paragraph": "Valid"},
@@ -267,7 +270,7 @@ class TestEdgeCases:
     def test_missing_input_file(self):
         """Test vectorizing missing input file."""
         # ARRANGE
-        instance = Vectorization()
+        instance = Vectorization(model_name=LOCAL_MODEL_NAME)
 
         with tempfile.TemporaryDirectory() as tmpdir:
             # ACT
@@ -279,7 +282,7 @@ class TestEdgeCases:
     def test_empty_input_directory(self):
         """Test batch vectorization with empty input directory."""
         # ARRANGE
-        instance = Vectorization()
+        instance = Vectorization(model_name=LOCAL_MODEL_NAME)
 
         with tempfile.TemporaryDirectory() as tmpdir:
             tmpdir_path = Path(tmpdir)
@@ -305,7 +308,7 @@ class TestUseCaseIntegration:
         with tempfile.TemporaryDirectory() as tmpdir:
             tmpdir_path = Path(tmpdir)
 
-            mock_client = MagicMock()
+            mock_client = MagicMock(spec=EmbeddingClient)
             mock_client.get_embedding.return_value = [0.1, 0.2, 0.3]
 
             use_case = VectorizeChunksUseCase(

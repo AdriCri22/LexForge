@@ -117,9 +117,12 @@ class SetupCommand:
         else:
             print(f"   source {self._venv_dir}/bin/activate")
         print("\nY luego puedes usar los comandos:")
-        print("   python -m cli --help")
-        print("   python -m cli.commands.prepare_embeddings --help")
-        print("   python -m cli.commands.vectorize_embeddings --help")
+        print("   python -m cli --help                                  -> outputs/markdowns/")
+        print("   python -m cli.commands.prepare_embeddings --help      -> outputs/chunks/")
+        print("   python -m cli.commands.vectorize_embeddings --help    -> outputs/vectors/")
+        print("\nEmbeddings con Gemma 2 (por defecto) usan llama.cpp:")
+        print("   tools/llama/bin/llama-server(.exe) y el GGUF tools/models/embeddinggemma-2-Q8_0.gguf")
+        print("   (descarga ggml-org/embeddinggemma-2-GGUF; o define LEXFORGE_EMBEDDING_GGUF)")
 
     def _create_venv(self) -> bool:
         """Crea el entorno virtual."""

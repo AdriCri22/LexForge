@@ -11,6 +11,7 @@ from typing import Any, Protocol
 
 from vectorize.internal.domain.entities import (
     DEFAULT_MODEL_NAME,
+    get_default_input_dir,
     get_default_output_dir,
 )
 
@@ -87,7 +88,7 @@ class VectorizationABC(ABC):
         api_key: str | None = None,
     ) -> None:
         self._model_name = model_name
-        self._input_dir = Path(input_dir) if input_dir else get_default_output_dir()
+        self._input_dir = Path(input_dir) if input_dir else get_default_input_dir()
         self._output_dir = (
             output_dir if output_dir is not None else str(get_default_output_dir())
         )

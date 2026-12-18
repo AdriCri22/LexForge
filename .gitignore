@@ -30,6 +30,10 @@ tools/models/
 
 outputs/
 output/
+rag/models/
+rag/data/index.json
+rag/index.json
+rag/llama-server.log
 custom_output/
 tessdata/
 *.traineddata

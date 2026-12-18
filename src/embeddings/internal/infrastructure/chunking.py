@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
-from embeddings.internal.domain.entities import Chunk
+from embeddings.internal.domain.entities import (
+    DEFAULT_CHUNK_SIZE,
+    DEFAULT_OVERLAP,
+    Chunk,
+)
 from embeddings.internal.domain.entities import (
     ChunkingStrategy as DomainChunkingStrategy,
 )
@@ -15,7 +19,9 @@ class ParagraphChunkingStrategy:
     Los párrafos (separados por doble newline) son la unidad base.
     """
 
-    def __init__(self, chunk_size: int = 512, overlap: int = 50) -> None:
+    def __init__(
+        self, chunk_size: int = DEFAULT_CHUNK_SIZE, overlap: int = DEFAULT_OVERLAP
+    ) -> None:
         self._strategy = DomainChunkingStrategy(chunk_size=chunk_size, overlap=overlap)
 
     def chunk(self, text: str) -> list[Chunk]:

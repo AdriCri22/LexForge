@@ -12,8 +12,8 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from cli.utils.args import build_arg_parser, parse_args
-from cli.utils.discovery import iter_pdfs, select_inputs
+from cli.utils.args import CHUNKS_DIR, build_arg_parser, get_default_output_dir, parse_args
+from cli.utils.discovery import directory_roots, iter_pdfs, select_inputs
 from cli.utils.exit_codes import EXIT_NO_DOCUMENTS, EXIT_SUCCESS
 from embeddings.base import EmbeddingPreparation
 from embeddings.internal.domain.entities import (
@@ -46,7 +46,8 @@ class PrepareEmbeddingsCommand:
 
     def run(self, argv: list[str] | None = None) -> int:
         """Ejecuta el comando de preparación de embeddings."""
-        args = parse_args(build_arg_parser().parse_args(argv))
+        chunks_default = str(get_default_output_dir(CHUNKS_DIR))
+        args = parse_args(build_arg_parser(chunks_default).parse_args(argv))
         inputs = select_inputs(args.get("inputs") or [DEFAULT_PDF_DIR])
         pdfs = iter_pdfs(inputs)
         if not pdfs:
@@ -55,8 +56,11 @@ class PrepareEmbeddingsCommand:
 
         output_dir_path = Path(self._preparation.output_dir)
         output_dir_path.mkdir(parents=True, exist_ok=True)
+        roots = directory_roots(inputs)
         for pdf_path in pdfs:
-            self._preparation.prepare_from_pdf(pdf_path, output_dir_path)
+            self._preparation.prepare_from_pdf(
+                pdf_path, output_dir_path, pdf_roots=roots
+            )
 
         print(f"✓ Preparación completada. Output en: {self._preparation.output_dir}")
         return EXIT_SUCCESS

@@ -56,8 +56,8 @@ class TestPrepareEmbeddingsCommand:
         mock_prepare.return_value = {
             "source_pdf": "test.pdf",
             "chunks": [{"text": "test", "size": 10}],
-            "chunk_size": 512,
-            "overlap": 50,
+            "chunk_size": 300,
+            "overlap": 40,
         }
         monkeypatch.setattr(cmd._preparation, "prepare_from_pdf", mock_prepare)
 

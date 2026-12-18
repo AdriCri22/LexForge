@@ -9,11 +9,15 @@ import pytest
 from embeddings.base import EmbeddingPreparation
 from embeddings.interface import EmbeddingPreparationABC
 from embeddings.internal.domain.entities import (
+    DEFAULT_CHUNK_SIZE,
+    DEFAULT_OVERLAP,
     Chunk,
     ChunkingStrategy,
     EmbeddingData,
     get_default_output_dir,
 )
+
+HEADING_WORDS = 2
 
 
 class TestEmbeddingPreparationABC:
@@ -26,8 +30,8 @@ class TestEmbeddingPreparationABC:
         instance = EmbeddingPreparation()
 
         # ASSERT
-        assert instance.chunk_size == 512
-        assert instance.overlap == 50
+        assert instance.chunk_size == 300
+        assert instance.overlap == 40
         # Default output dir is now outputs/ in project root
         assert "outputs" in instance.output_dir
 
@@ -52,8 +56,8 @@ class TestEmbeddingPreparationABC:
 
         # ASSERT
         assert "outputs" in instance.output_dir
-        assert instance.chunk_size == 512
-        assert instance.overlap == 50
+        assert instance.chunk_size == 300
+        assert instance.overlap == 40
 
     def test_abstract_method_required(self):
         """Test that EmbeddingPreparationABC is abstract."""
@@ -182,8 +186,8 @@ class TestEmbeddingData:
         data = EmbeddingData(
             source_pdf="test.pdf",
             chunks=chunks,
-            chunk_size=512,
-            overlap=50,
+            chunk_size=300,
+            overlap=40,
         )
 
         # ACT
@@ -192,8 +196,8 @@ class TestEmbeddingData:
         # ASSERT
         assert d["source_pdf"] == "test.pdf"
         assert len(d["chunks"]) == 1
-        assert d["chunk_size"] == 512
-        assert d["overlap"] == 50
+        assert d["chunk_size"] == 300
+        assert d["overlap"] == 40
 
     def test_from_dict(self):
         """Test deserialization from dict."""
@@ -201,8 +205,8 @@ class TestEmbeddingData:
         d = {
             "source_pdf": "test.pdf",
             "chunks": [{"text": "Test", "size": 4, "start_paragraph": "Test"}],
-            "chunk_size": 512,
-            "overlap": 50,
+            "chunk_size": 300,
+            "overlap": 40,
         }
 
         # ACT
@@ -226,7 +230,8 @@ class TestGetDefaultOutputDir:
 
         # ASSERT
         assert isinstance(path, Path)
-        assert path.name == "outputs"
+        assert path.name == "chunks"
+        assert path.parent.name == "outputs"
 
 
 class TestPrepareFromPDF:
@@ -278,3 +283,96 @@ class TestPrepareFromPDFFunction:
 
         # ASSERT
         assert is_callable
+
+
+class TestChunkingByHeadingsAndWords:
+    """Secciones por encabezado, división por palabras y solapamiento por palabras."""
+
+    def test_article_stays_whole_with_its_heading(self):
+        """Un artículo corto es un único chunk que empieza por su encabezado."""
+        # ARRANGE
+        strategy = ChunkingStrategy(chunk_size=300, overlap=40)
+        text = "# Artículo 1\n\nEl contrato entra en vigor.\n\nSe aplica a todos."
+
+        # ACT
+        chunks = strategy.chunk(text)
+
+        # ASSERT
+        assert len(chunks) == 1
+        assert chunks[0]["text"] == "Artículo 1 El contrato entra en vigor. Se aplica a todos."
+        assert chunks[0]["start_paragraph"] == "Artículo 1"
+        assert chunks[0]["size"] == 11
+
+    def test_small_sections_are_never_merged(self):
+        """Dos artículos cortos producen dos chunks, uno por sección."""
+        # ARRANGE
+        strategy = ChunkingStrategy(chunk_size=300, overlap=40)
+        text = "# Artículo 1\n\nPrimero.\n\n# Artículo 2\n\nSegundo."
+
+        # ACT
+        chunks = strategy.chunk(text)
+
+        # ASSERT
+        assert [chunk["text"] for chunk in chunks] == [
+            "Artículo 1 Primero.",
+            "Artículo 2 Segundo.",
+        ]
+
+    def test_long_section_is_split_with_word_overlap(self):
+        """Una sección larga se parte en piezas acotadas que solapan por palabras."""
+        # ARRANGE
+        strategy = ChunkingStrategy(chunk_size=300, overlap=40)
+        body = "\n\n".join(
+            " ".join(f"w{paragraph}_{word}" for word in range(50)) for paragraph in range(20)
+        )
+        text = "# Artículo 7\n\n" + body
+
+        # ACT
+        chunks = strategy.chunk(text)
+
+        # ASSERT
+        assert len(chunks) > 1
+        assert all(chunk["size"] <= 300 for chunk in chunks)
+        assert all(chunk["start_paragraph"] == "Artículo 7" for chunk in chunks)
+        for previous, current in zip(chunks, chunks[1:]):
+            previous_words = previous["text"].split()[HEADING_WORDS:]
+            current_words = current["text"].split()[HEADING_WORDS:]
+            assert current_words[:40] == previous_words[-40:]
+
+    def test_huge_paragraph_is_split(self):
+        """Un párrafo mayor que chunk_size se divide y no pierde palabras."""
+        # ARRANGE
+        strategy = ChunkingStrategy(chunk_size=300, overlap=40)
+        words = [f"palabra{index}" for index in range(1000)]
+        text = " ".join(words)
+
+        # ACT
+        chunks = strategy.chunk(text)
+
+        # ASSERT
+        assert len(chunks) >= 4
+        assert all(chunk["size"] <= 300 for chunk in chunks)
+        assert {word for chunk in chunks for word in chunk["text"].split()} == set(words)
+        assert chunks[0]["start_paragraph"] == " ".join(words[:12])
+
+    def test_no_chunk_exceeds_bound_on_20000_word_document(self):
+        """Un documento de 20.000 palabras nunca produce chunks fuera de la cota."""
+        # ARRANGE
+        strategy = ChunkingStrategy()
+        articles = []
+        for number in range(20):
+            paragraphs = [
+                " ".join(f"t{number}_{paragraph}_{word}." for word in range(100))
+                for paragraph in range(10)
+            ]
+            articles.append(f"# Artículo {number}\n\n" + "\n\n".join(paragraphs))
+        text = "\n\n".join(articles)
+
+        # ACT
+        chunks = strategy.chunk(text)
+
+        # ASSERT
+        assert sum(chunk["size"] for chunk in chunks) >= 20000
+        assert max(chunk["size"] for chunk in chunks) <= (
+            DEFAULT_CHUNK_SIZE + HEADING_WORDS + DEFAULT_OVERLAP
+        )

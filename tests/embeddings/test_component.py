@@ -71,8 +71,8 @@ class TestEmbeddingPreparationInitialization:
         instance = EmbeddingPreparation()
 
         # ASSERT
-        assert instance.chunk_size == 512
-        assert instance.overlap == 50
+        assert instance.chunk_size == 300
+        assert instance.overlap == 40
         assert "outputs" in instance.output_dir
 
     def test_init_with_custom_values(self):
@@ -110,8 +110,8 @@ class TestChunkingStrategy:
             assert "size" in chunk
             assert "start_paragraph" in chunk
 
-    def test_chunk_text_single_paragraph_not_split(self):
-        """Test that a single long paragraph is not split by word count."""
+    def test_chunk_text_single_paragraph_is_split(self):
+        """Test that a single long paragraph is split into pieces of at most chunk_size words."""
         # ARRANGE
         strategy = ChunkingStrategy(chunk_size=10, overlap=0)
         text = "Word " * 100  # 100 words in one paragraph
@@ -120,7 +120,8 @@ class TestChunkingStrategy:
         chunks = strategy.chunk(text)
 
         # ASSERT
-        assert len(chunks) == 1
+        assert len(chunks) == 10
+        assert all(chunk["size"] <= 10 for chunk in chunks)
 
 
 class TestPrepareEmbeddingsUseCase:
@@ -213,8 +214,8 @@ class TestJsonEmbeddingWriter:
         data = EmbeddingData(
             source_pdf="test.pdf",
             chunks=chunks,
-            chunk_size=512,
-            overlap=50,
+            chunk_size=300,
+            overlap=40,
         )
         writer = JsonEmbeddingWriter()
 

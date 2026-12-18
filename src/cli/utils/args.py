@@ -5,6 +5,10 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+MARKDOWNS_DIR = "outputs/markdowns"
+CHUNKS_DIR = "outputs/chunks"
+VECTORS_DIR = "outputs/vectors"
+
 
 def _get_project_root() -> Path:
     """Obtiene la raíz del proyecto (donde está pyproject.toml)."""
@@ -17,21 +21,28 @@ def _get_project_root() -> Path:
     return Path.cwd()
 
 
-def get_default_output_dir() -> Path:
-    """Obtiene el directorio de output por defecto en la raíz del proyecto."""
+def get_default_output_dir(relative: str = MARKDOWNS_DIR) -> Path:
+    """Directorio de salida por defecto (Markdown salvo que se indique otro) en la raíz del proyecto."""
     project_root = _get_project_root()
-    output_dir = project_root / "outputs"
+    output_dir = project_root / Path(relative)
     output_dir.mkdir(parents=True, exist_ok=True)
     return output_dir
 
 
-def build_arg_parser() -> argparse.ArgumentParser:
-    """Parser base de argumentos de la CLI."""
+def build_arg_parser(default_output: str | None = None) -> argparse.ArgumentParser:
+    """Parser base de argumentos de la CLI.
+
+    ``default_output`` fija el valor de ``-o/--output``; por defecto es
+    ``outputs/markdowns``, la salida de la conversión.
+    """
+    output_default = (
+        default_output if default_output is not None else str(get_default_output_dir())
+    )
     parser = argparse.ArgumentParser(
         description="Convierte PDF jurídicos a Markdown conservando la estructura legal."
     )
     parser.add_argument("inputs", nargs="*", help="PDFs o carpetas (por defecto PDFs/)")
-    parser.add_argument("-o", "--output", default=str(get_default_output_dir()))
+    parser.add_argument("-o", "--output", default=output_default)
     parser.add_argument("--style", choices=["headings", "plain"], default="headings")
     parser.add_argument("--flat", action="store_true", help="No replicar subcarpetas")
     parser.add_argument("--page-markers", action="store_true")

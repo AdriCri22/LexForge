@@ -14,6 +14,8 @@ from vectorize.internal.domain.entities import (
     get_default_output_dir,
 )
 
+LOCAL_MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+
 
 class TestVectorizationABC:
     """Tests for the VectorizationABC base class."""
@@ -26,11 +28,9 @@ class TestVectorizationABC:
         instance = Vectorization()
 
         # ASSERT
-        assert (
-            instance.model_name
-            == "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
-        )
-        assert "outputs" in instance.output_dir
+        assert instance.model_name == "google/embeddinggemma-2"
+        assert "vectors" in instance.output_dir
+        assert "chunks" in instance.input_dir
 
     def test_init_custom_values(self):
         """Test custom initialization values."""
@@ -56,11 +56,9 @@ class TestVectorizationABC:
         instance = Vectorization()
 
         # ASSERT
-        assert (
-            instance.model_name
-            == "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
-        )
-        assert "outputs" in instance.output_dir
+        assert instance.model_name == "google/embeddinggemma-2"
+        assert "vectors" in instance.output_dir
+        assert "chunks" in instance.input_dir
 
     def test_abstract_method_required(self):
         """Test that VectorizationABC is abstract."""
@@ -118,7 +116,7 @@ class TestVectorization:
     def test_vectorize_chunks_structure_without_api(self, tmp_path, monkeypatch):
         """Test that vectorize_chunks returns correct structure without API calls."""
         # ARRANGE
-        instance = Vectorization()
+        instance = Vectorization(model_name=LOCAL_MODEL_NAME)
         chunks = [
             {"text": "Test chunk 1", "size": 10, "start_paragraph": "Test"},
             {"text": "Test chunk 2", "size": 10, "start_paragraph": "Test"},
@@ -250,7 +248,7 @@ class TestGetDefaultOutputDir:
 
         # ASSERT
         assert isinstance(path, Path)
-        assert path.name == "outputs"
+        assert path.name == "vectors"
 
 
 class TestVectorizeFileFunction:

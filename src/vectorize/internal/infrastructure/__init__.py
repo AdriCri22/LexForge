@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from vectorize.internal.infrastructure.embedding import (
     GoogleEmbeddingClient,
+    LlamaEmbeddingClient,
     LocalEmbeddingClient,
 )
 from vectorize.internal.infrastructure.persistence import (
@@ -18,5 +19,6 @@ __all__ = [
     "FileEmbeddingReader",
     "FileVectorizationWriter",
     "GoogleEmbeddingClient",
+    "LlamaEmbeddingClient",
     "LocalEmbeddingClient",
 ]

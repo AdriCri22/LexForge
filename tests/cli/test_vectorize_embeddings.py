@@ -7,6 +7,7 @@ from pathlib import Path
 from unittest.mock import MagicMock
 
 from cli.commands.vectorize_embeddings import VectorizeEmbeddingsCommand
+from cli.utils.exit_codes import EXIT_FAILURES
 
 
 def _write_embeddings(tmp_path: Path, data: dict) -> Path:
@@ -45,8 +46,8 @@ class TestVectorizeEmbeddingsCommand:
                     {"text": "First chunk of text.", "size": 5, "start_paragraph": "First"},
                     {"text": "Second chunk of text.", "size": 5, "start_paragraph": "Second"},
                 ],
-                "chunk_size": 512,
-                "overlap": 50,
+                "chunk_size": 300,
+                "overlap": 40,
             },
         )
         mock_run_batch = _configure_batch(
@@ -85,8 +86,8 @@ class TestVectorizeEmbeddingsCommand:
             {
                 "source_pdf": "test.pdf",
                 "chunks": [{"text": "Test chunk", "size": 5, "start_paragraph": "Test"}],
-                "chunk_size": 512,
-                "overlap": 50,
+                "chunk_size": 300,
+                "overlap": 40,
             },
         )
         _configure_batch(monkeypatch)
@@ -152,7 +153,7 @@ class TestVectorizeEmbeddingsCommandEdgeCases:
         # ARRANGE
         _write_embeddings(
             tmp_path,
-            {"source_pdf": "test.pdf", "chunks": [], "chunk_size": 512, "overlap": 50},
+            {"source_pdf": "test.pdf", "chunks": [], "chunk_size": 300, "overlap": 40},
         )
         _configure_batch(
             monkeypatch,
@@ -168,7 +169,7 @@ class TestVectorizeEmbeddingsCommandEdgeCases:
         result = cmd.run([str(tmp_path)])
 
         # ASSERT
-        assert result == 0
+        assert result == EXIT_FAILURES
 
     def test_run_with_invalid_json(self, tmp_path, monkeypatch):
         """Test with invalid JSON file."""
@@ -188,7 +189,7 @@ class TestVectorizeEmbeddingsCommandEdgeCases:
         result = cmd.run([str(tmp_path)])
 
         # ASSERT
-        assert result == 0
+        assert result == EXIT_FAILURES
 
     def test_run_with_model_override(self, tmp_path, monkeypatch):
         """Test model override via command line."""
@@ -245,8 +246,8 @@ class TestVectorizeEmbeddingsCommandIntegration:
                     {"text": "First chunk.", "size": 5, "start_paragraph": "First"},
                     {"text": "Second chunk.", "size": 5, "start_paragraph": "Second"},
                 ],
-                "chunk_size": 512,
-                "overlap": 50,
+                "chunk_size": 300,
+                "overlap": 40,
             },
         )
         mock_run_batch = _configure_batch(
@@ -288,7 +289,7 @@ class TestVectorizeEmbeddingsCommandEdgeCases2:
         result = cmd.run([str(tmp_path)])
 
         # ASSERT
-        assert result == 0
+        assert result == EXIT_FAILURES
 
     def test_chunks_with_empty_text(self, tmp_path, monkeypatch):
         """Test chunks with empty text are skipped."""
@@ -325,3 +326,26 @@ class TestVectorizeEmbeddingsCommandEdgeCases2:
 
         # ASSERT
         assert result == 1
+
+    def test_run_returns_failure_when_a_file_failed(self, tmp_path, monkeypatch):
+        """Si algún archivo no se vectorizó, el comando devuelve EXIT_FAILURES."""
+        # ARRANGE
+        _configure_batch(
+            monkeypatch,
+            {
+                "total_files": 2,
+                "successful": 1,
+                "failed": 1,
+                "results": [
+                    {"error": "No se vectorizaron chunk 1 de b.pdf; archivo no guardado"},
+                    {"source_pdf": "a.pdf", "total_vectors": 1},
+                ],
+            },
+        )
+        cmd = VectorizeEmbeddingsCommand(model_name="gemini-1.5-flash")
+
+        # ACT
+        result = cmd.run([str(tmp_path)])
+
+        # ASSERT
+        assert result == EXIT_FAILURES

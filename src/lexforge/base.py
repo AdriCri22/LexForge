@@ -30,8 +30,9 @@ def _progress_for(options: PipelineOptions) -> ProgressReporter:
     return StderrProgress()
 
 
-# Directorio de output por defecto en la raíz del proyecto
-DEFAULT_OUTPUT_DIR = "outputs"
+# Directorio de Markdown generados por la conversión, en la raíz del proyecto
+MARKDOWNS_DIR = "outputs/markdowns"
+DEFAULT_OUTPUT_DIR = MARKDOWNS_DIR
 
 
 def _get_project_root() -> Path:
@@ -46,7 +47,7 @@ def _get_project_root() -> Path:
 def get_default_output_dir() -> Path:
     """Obtiene el directorio de output por defecto en la raíz del proyecto."""
     project_root = _get_project_root()
-    output_dir = project_root / DEFAULT_OUTPUT_DIR
+    output_dir = project_root / Path(DEFAULT_OUTPUT_DIR)
     output_dir.mkdir(parents=True, exist_ok=True)
     return output_dir
 

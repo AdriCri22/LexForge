@@ -78,11 +78,9 @@ class TestVectorizationInitialization:
         instance = Vectorization()
 
         # ASSERT
-        assert (
-            instance.model_name
-            == "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
-        )
-        assert "outputs" in instance.output_dir
+        assert instance.model_name == "google/embeddinggemma-2"
+        assert "vectors" in instance.output_dir
+        assert "chunks" in instance.input_dir
 
     def test_init_with_custom_values(self):
         """Test initialization with custom values."""

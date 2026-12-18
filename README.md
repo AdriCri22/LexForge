@@ -37,16 +37,24 @@ detector de partes de la página (PP-DocLayoutV3) está en
 
 ```bash
 python3 main.py
-python3 main.py PDFs -o outputs --report
+python3 main.py PDFs --report
 python3 main.py "PDFs/Capa 3" --style plain --quiet
 ```
 
 `main.py` solo conecta; la CLI es el paquete `src/cli` y también se puede
 ejecutar directamente: `python3 -m cli PDFs`.
 
-Salida: `outputs/` replicando las subcarpetas de entrada
+Salida: `outputs/markdowns/` replicando las subcarpetas de entrada
 (`Capa 1`, `Capa 2`, `Capa 3`) y el mismo nombre de archivo con extensión `.md`.
-Los informes JSON opcionales van a `outputs/_reports/`.
+Los informes JSON opcionales van a `outputs/markdowns/_reports/`.
+
+Las carpetas de salida del flujo completo son:
+
+| Carpeta | Comando | Contenido |
+|---|---|---|
+| `outputs/markdowns/` | `python3 main.py` (convert) | Markdown de cada PDF, con la misma ruta relativa bajo `PDFs/`. |
+| `outputs/chunks/` | `python -m cli.commands.prepare_embeddings` | `{stem}_embeddings.json` con los chunks. Lee `outputs/markdowns/<ruta relativa>.md` y, si no existe, el `.md` junto al PDF. |
+| `outputs/vectors/` | `python -m cli.commands.vectorize_embeddings` | `vectors_*.json` con los vectores. Lee `outputs/chunks/` por defecto. |
 
 | Opción | Efecto |
 |---|---|
@@ -54,7 +62,7 @@ Los informes JSON opcionales van a `outputs/_reports/`.
 | `--style plain` | Markdown sin encabezados: solo párrafos y texto |
 | `--page-markers` | Inserta `<!-- pdf page N -->` en el Markdown |
 | `--flat` | No replicar subcarpetas en la salida |
-| `--report` | Métricas en `outputs/_reports/` |
+| `--report` | Métricas en `outputs/markdowns/_reports/` |
 | `--quiet` | Sin progreso por consola |
 
 ## Capas
@@ -250,7 +258,7 @@ que solo usa la API pública.
 | `utils/report_writer.py` | Informe JSON a partir del `ConversionReport` tipado. |
 | `commands/convert.py` | Conversión PDF → Markdown y orquestación por lotes. |
 | `commands/prepare_embeddings.py` | Preparación de markdowns para embeddings. |
-| `commands/vectorize_embeddings.py` | Vectorización de embeddings con Google Gemma 2. |
+| `commands/vectorize_embeddings.py` | Vectorización de embeddings con Gemma 2 (EmbeddingGemma vía llama.cpp por defecto). |
 | `commands/setup.py` | Configuración inicial: venv, dependencias, modelos. |
 
 ### `src/ocr` — reconocimiento de texto
@@ -312,14 +320,17 @@ error de acentos 0,0124 y 62 líneas que faltan, en unos 20 s en caché.
 El paquete prepara documentos para vectorización. Expone la interfaz pública
 `EmbeddingPreparationInterface` (`abc.ABC`), su implementación por defecto
 `EmbeddingPreparation`, y la función de conveniencia `prepare_from_pdf`.
+Lee los Markdown de `outputs/markdowns/` y escribe en `outputs/chunks/`.
 
 ```python
 from embeddings import EmbeddingPreparation
 
-preparation = EmbeddingPreparation(chunk_size=512, overlap=50)
+preparation = EmbeddingPreparation(chunk_size=300, overlap=40)
 result = preparation.prepare_from_pdf(Path("documento.pdf"))
-# result: {"source_pdf": "...", "chunks": [...], "chunk_size": 512, "overlap": 50}
+# result: {"source_pdf": "...", "chunks": [...], "chunk_size": 300, "overlap": 40}
 ```
+
+Los chunks se miden en palabras. Cada sección de Markdown (desde un encabezado hasta el siguiente) es un chunk si cabe en `chunk_size`; si no, se parte por párrafos y frases en piezas de como máximo `chunk_size` palabras, repitiendo el encabezado y las últimas `overlap` palabras de la pieza anterior.
 
 Se organiza en anillos de Clean Architecture:
 
@@ -337,9 +348,16 @@ Se organiza en anillos de Clean Architecture:
 
 ### `src/vectorize` — vectorización de embeddings
 
-El paquete vectoriza chunks de texto en local con `sentence-transformers`
-(modelo multilingüe de Hugging Face por defecto) o con modelos de Google
-(Gemini) si el nombre empieza por `gemini`. Expone
+El paquete vectoriza chunks de texto. Por defecto usa `google/embeddinggemma-2`
+(EmbeddingGemma 2) servido por `llama.cpp`: `llama-server` escucha en
+`http://127.0.0.1:8082` y, si no hay ninguno levantado, el cliente lo arranca
+desde `tools/llama/bin/` con el GGUF `tools/models/embeddinggemma-2-Q8_0.gguf`
+(descarga `ggml-org/embeddinggemma-2-GGUF`; se puede cambiar con la variable
+`LEXFORGE_EMBEDDING_GGUF`). Los documentos llevan el prefijo
+`title: none | text: ` y las consultas `task: search result | query: `; los
+vectores se normalizan en L2 y se envían en lotes de 4. Otros nombres de modelo
+siguen usando `sentence-transformers` local, o Google (Gemini) si el nombre
+empieza por `gemini`. Los vectores se escriben en `outputs/vectors/`. Expone
 la interfaz pública `VectorizationInterface` (`abc.ABC`), su implementación
 por defecto `Vectorization`, y funciones de conveniencia `vectorize_file` y
 `run_batch`.
@@ -365,7 +383,7 @@ Se organiza en anillos de Clean Architecture:
 | `internal/domain/exceptions.py` | Excepciones propias: `VectorizationError`, `EmbeddingAPIError`, `InputFileError`, `OutputError`. |
 | `internal/application/ports.py` | Puertos: `EmbeddingClient`, `VectorizationWriter`, `EmbeddingReader`. |
 | `internal/application/use_cases.py` | Casos de uso: `VectorizeChunksUseCase`, `VectorizeFileUseCase`, `VectorizeBatchUseCase`. |
-| `internal/infrastructure/embedding.py` | Adaptadores: `LocalEmbeddingClient` y `GoogleEmbeddingClient`. |
+| `internal/infrastructure/embedding.py` | Adaptadores: `LlamaEmbeddingClient` (Gemma 2 vía llama.cpp), `LocalEmbeddingClient` y `GoogleEmbeddingClient`. |
 | `internal/infrastructure/persistence.py` | Adaptadores: `FileEmbeddingReader`, `FileVectorizationWriter`. |
 
 ### Herramientas

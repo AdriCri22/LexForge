@@ -15,10 +15,16 @@ from vectorize.internal.application.use_cases import (
     VectorizeChunksUseCase,
     VectorizeFileUseCase,
 )
-from vectorize.internal.domain.entities import DEFAULT_MODEL_NAME
+from vectorize.internal.domain.entities import (
+    DEFAULT_MODEL_NAME,
+    GEMMA_MODEL_NAME,
+    get_default_gguf_path,
+)
 from vectorize.internal.infrastructure.embedding import (
     GoogleEmbeddingClient,
+    LlamaEmbeddingClient,
     LocalEmbeddingClient,
+    check_gguf_available,
 )
 from vectorize.internal.infrastructure.persistence import (
     FileEmbeddingReader,
@@ -27,7 +33,7 @@ from vectorize.internal.infrastructure.persistence import (
 
 
 class Vectorization(VectorizationABC):
-    """Vectorización de embeddings usando modelos de Google.
+    """Vectorización de embeddings con Gemma 2 (llama.cpp), Google o local.
 
     Esta es la implementación principal que los usuarios deben instanciar.
     Orquesta los casos de uso internos y expone una API simple.
@@ -82,10 +88,16 @@ class Vectorization(VectorizationABC):
         )
         return use_case.execute(resolved_input_dir, resolved_output_dir)
 
-    def _create_embedding_client(self) -> GoogleEmbeddingClient | LocalEmbeddingClient:
+    def _create_embedding_client(
+        self,
+    ) -> GoogleEmbeddingClient | LlamaEmbeddingClient | LocalEmbeddingClient:
         if self._model_name.lower().startswith("gemini"):
             return GoogleEmbeddingClient(
                 model_name=self._model_name, api_key=self._api_key
+            )
+        if self._model_name.lower() == GEMMA_MODEL_NAME:
+            return LlamaEmbeddingClient(
+                model_path=check_gguf_available(get_default_gguf_path())
             )
         return LocalEmbeddingClient(model_name=self._model_name)
 

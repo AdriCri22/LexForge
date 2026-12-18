@@ -6,6 +6,7 @@ Contiene la lógica de aplicación que coordina entidades y puertos.
 from __future__ import annotations
 
 import sys
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
@@ -31,23 +32,32 @@ class PrepareEmbeddingsUseCase:
         markdown_reader: MarkdownReader,
         embedding_writer: EmbeddingWriter,
         chunking_strategy: ChunkingStrategyPort,
+        markdown_dir: Path | None = None,
     ) -> None:
         self._markdown_reader = markdown_reader
         self._embedding_writer = embedding_writer
         self._chunking_strategy = chunking_strategy
+        self._markdown_dir = markdown_dir
 
-    def execute(self, pdf_path: Path, output_dir: Path) -> dict[str, Any]:
+    def execute(
+        self,
+        pdf_path: Path,
+        output_dir: Path,
+        pdf_roots: Sequence[Path] = (),
+    ) -> dict[str, Any]:
         """Ejecuta el caso de uso completo.
 
         Args:
             pdf_path: Ruta al archivo PDF original
             output_dir: Directorio donde guardar el output
+            pdf_roots: Carpetas de PDFs de entrada, para localizar el Markdown
+                con la misma ruta relativa dentro de ``markdown_dir``
 
         Returns:
             Diccionario con los datos de embeddings preparados
         """
         try:
-            content = self._markdown_reader.read(pdf_path.with_suffix(".md"))
+            content = self._read_markdown(pdf_path, pdf_roots)
         except MarkdownNotFoundError:
             print(f"⚠ No se encontró markdown para: {pdf_path.name}", file=sys.stderr)
             return self._empty_result(pdf_path)
@@ -55,6 +65,26 @@ class PrepareEmbeddingsUseCase:
         embedding_data = self._build_embedding_data(pdf_path, content)
         self._save(embedding_data, self._output_path(pdf_path, output_dir))
         return embedding_data.to_dict()
+
+    def _read_markdown(self, pdf_path: Path, pdf_roots: Sequence[Path]) -> str:
+        """Lee el Markdown de ``markdown_dir`` (misma ruta relativa) o, si no existe,
+        el ``.md`` junto al PDF."""
+        for candidate in self._markdown_candidates(pdf_path, pdf_roots):
+            try:
+                return self._markdown_reader.read(candidate)
+            except MarkdownNotFoundError:
+                continue
+        raise MarkdownNotFoundError(str(pdf_path.with_suffix(".md")))
+
+    def _markdown_candidates(
+        self, pdf_path: Path, pdf_roots: Sequence[Path]
+    ) -> list[Path]:
+        candidates: list[Path] = []
+        if self._markdown_dir is not None:
+            relative = _relative_to_roots(pdf_path, pdf_roots)
+            candidates.append(self._markdown_dir / relative.with_suffix(".md"))
+        candidates.append(pdf_path.with_suffix(".md"))
+        return candidates
 
     def _build_embedding_data(self, pdf_path: Path, content: str) -> EmbeddingData:
         chunks = [Chunk(**chunk) for chunk in self._chunking_strategy.chunk(content)]
@@ -81,3 +111,14 @@ class PrepareEmbeddingsUseCase:
             "chunk_size": self._chunking_strategy.chunk_size,
             "overlap": self._chunking_strategy.overlap,
         }
+
+
+def _relative_to_roots(pdf_path: Path, pdf_roots: Sequence[Path]) -> Path:
+    """Ruta del PDF respecto a la carpeta de entrada que lo contiene; si no, su nombre."""
+    resolved = pdf_path.resolve()
+    for root in pdf_roots:
+        try:
+            return resolved.relative_to(Path(root).resolve())
+        except ValueError:
+            continue
+    return Path(pdf_path.name)

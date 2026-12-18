@@ -9,13 +9,15 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from cli.utils.args import build_arg_parser, parse_args
-from cli.utils.exit_codes import EXIT_FAILURES, EXIT_SUCCESS
-from embeddings.internal.domain.entities import (
-    get_default_output_dir as get_embeddings_output_dir,
+from cli.utils.args import (
+    VECTORS_DIR,
+    build_arg_parser,
+    get_default_output_dir,
+    parse_args,
 )
+from cli.utils.exit_codes import EXIT_FAILURES, EXIT_SUCCESS
 from vectorize.base import Vectorization
-from vectorize.internal.domain.entities import DEFAULT_MODEL_NAME
+from vectorize.internal.domain.entities import DEFAULT_MODEL_NAME, get_default_input_dir
 
 
 class VectorizeEmbeddingsCommand:
@@ -42,8 +44,9 @@ class VectorizeEmbeddingsCommand:
 
     def run(self, argv: list[str] | None = None) -> int:
         """Ejecuta el comando de vectorización de embeddings."""
-        args = parse_args(build_arg_parser().parse_args(argv))
-        inputs = args.get("inputs") or [str(get_embeddings_output_dir())]
+        vectors_default = str(get_default_output_dir(VECTORS_DIR))
+        args = parse_args(build_arg_parser(vectors_default).parse_args(argv))
+        inputs = args.get("inputs") or [str(get_default_input_dir())]
         input_dir = Path(inputs[0])
         output_dir = Path(args.get("output", self._vectorization.output_dir))
 
@@ -57,8 +60,18 @@ class VectorizeEmbeddingsCommand:
             print(f"✗ Error: {result['error']}", file=sys.stderr)
             return EXIT_FAILURES
 
+        total = result["total_files"]
+        successful = result["successful"]
+        if successful < total:
+            print(
+                f"✗ Vectorización con errores: {total - successful} de {total} "
+                f"archivos no se generaron. Output en: {output_dir}",
+                file=sys.stderr,
+            )
+            return EXIT_FAILURES
+
         print(
-            f"✓ Vectorización completada: {result['successful']}/{result['total_files']} "
+            f"✓ Vectorización completada: {successful}/{total} "
             f"archivos. Output en: {output_dir}"
         )
         return EXIT_SUCCESS

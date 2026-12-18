@@ -31,3 +31,18 @@ class OutputError(VectorizationError):
         self.path = path
         self.original_error = original_error
         super().__init__(f"Error guardando {path}: {original_error}")
+
+
+class EmbeddingModelNotFoundError(VectorizationError):
+    """Se lanza cuando falta el fichero del modelo o el binario del servidor."""
+
+    def __init__(self, message: str) -> None:
+        super().__init__(message)
+
+
+class EmbeddingServerError(VectorizationError):
+    """Se lanza cuando el servidor llama.cpp no arranca o no responde."""
+
+    def __init__(self, message: str, original_error: Exception | None = None) -> None:
+        self.original_error = original_error
+        super().__init__(message)

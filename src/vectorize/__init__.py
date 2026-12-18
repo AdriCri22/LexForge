@@ -16,6 +16,7 @@ from vectorize.interface import VectorizationABC, VectorizationInterface
 from vectorize.internal.domain.entities import (
     Vector,
     VectorizationData,
+    get_default_input_dir,
     get_default_output_dir,
 )
 from vectorize.internal.domain.exceptions import VectorizationError
@@ -27,6 +28,7 @@ __all__ = [
     "VectorizationData",
     "VectorizationError",
     "VectorizationInterface",
+    "get_default_input_dir",
     "get_default_output_dir",
     "run_batch",
     "vectorize_file",
